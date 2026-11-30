@@ -1,0 +1,9 @@
+Core: 581/581 byte-exact; fallback nodes 47/3189
+Engine: 4795/4795 byte-exact; fallback nodes 3534/64251
+GFxUI: 179/179 byte-exact; fallback nodes 4/632
+AkAudio: 101/101 byte-exact; fallback nodes 18/507
+IpDrv: 853/853 byte-exact; fallback nodes 1378/21872
+OnlineSubsystemEOS: 523/523 byte-exact; fallback nodes 101/1383
+OnlineSubsystemSteamworks: 528/528 byte-exact; fallback nodes 244/2650
+ProjectX: 4185/4185 byte-exact; fallback nodes 5907/76234
+TAGame: 17780/17780 byte-exact; fallback nodes 38222/426095

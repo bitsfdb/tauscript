@@ -1,0 +1,5124 @@
+{
+ "game": "Rocket League",
+ "engine": "UE3 build 868 / licensee 34 / EngineVersion 10897",
+ "functions_scanned": 29738,
+ "encoding": {
+  "tokens": "0x00-0x6F",
+  "extended_native": "0x70-0x7F + u8 => index ((op&0xF)<<8)|u8",
+  "native": "0x80-0xFF => native index = op",
+  "end_of_script": "0x4C",
+  "objref_disk_bytes": 4,
+  "objref_mem_bytes": 8,
+  "jump_targets": "memory offsets (objrefs count 8)"
+ },
+ "tokens": [
+  {
+   "op": 0,
+   "name": null,
+   "uses": 0
+  },
+  {
+   "op": 1,
+   "name": "InstanceVariable",
+   "layout": "R",
+   "operands": [
+    "objref"
+   ],
+   "stock_ue3": 1,
+   "remapped": false,
+   "rl_only": false,
+   "uses": 87141,
+   "note": ""
+  },
+  {
+   "op": 2,
+   "name": "DefaultVariable",
+   "layout": "R",
+   "operands": [
+    "objref"
+   ],
+   "stock_ue3": 2,
+   "remapped": false,
+   "rl_only": false,
+   "uses": 2857,
+   "note": ""
+  },
+  {
+   "op": 3,
+   "name": "StateVariable",
+   "layout": "R",
+   "operands": [
+    "objref"
+   ],
+   "stock_ue3": 3,
+   "remapped": false,
+   "rl_only": false,
+   "uses": 97,
+   "note": ""
+  },
+  {
+   "op": 4,
+   "name": "Return",
+   "layout": "E",
+   "operands": [
+    "expr"
+   ],
+   "stock_ue3": 4,
+   "remapped": false,
+   "rl_only": false,
+   "uses": 38415,
+   "note": ""
+  },
+  {
+   "op": 5,
+   "name": "Switch",
+   "layout": "RBE",
+   "operands": [
+    "objref",
+    "u8",
+    "expr"
+   ],
+   "stock_ue3": 5,
+   "remapped": false,
+   "rl_only": false,
+   "uses": 290,
+   "note": ""
+  },
+  {
+   "op": 6,
+   "name": "Jump",
+   "layout": "J",
+   "operands": [
+    "u16 target"
+   ],
+   "stock_ue3": 6,
+   "remapped": false,
+   "rl_only": false,
+   "uses": 5140,
+   "note": ""
+  },
+  {
+   "op": 7,
+   "name": "JumpIfNot",
+   "layout": "JE",
+   "operands": [
+    "u16 target",
+    "expr"
+   ],
+   "stock_ue3": 7,
+   "remapped": false,
+   "rl_only": false,
+   "uses": 19626,
+   "note": ""
+  },
+  {
+   "op": 8,
+   "name": "Stop",
+   "layout": "",
+   "operands": [],
+   "stock_ue3": 8,
+   "remapped": false,
+   "rl_only": false,
+   "uses": 213,
+   "note": ""
+  },
+  {
+   "op": 9,
+   "name": "Assert",
+   "layout": "WBE",
+   "operands": [
+    "u16",
+    "u8",
+    "expr"
+   ],
+   "stock_ue3": 9,
+   "remapped": false,
+   "rl_only": false,
+   "uses": 293,
+   "note": ""
+  },
+  {
+   "op": 10,
+   "name": "Case",
+   "layout": "C",
+   "operands": [
+    "u16 next [expr]"
+   ],
+   "stock_ue3": 10,
+   "remapped": false,
+   "rl_only": false,
+   "uses": 1487,
+   "note": ""
+  },
+  {
+   "op": 11,
+   "name": "Nothing",
+   "layout": "",
+   "operands": [],
+   "stock_ue3": 11,
+   "remapped": false,
+   "rl_only": false,
+   "uses": 31398,
+   "note": ""
+  },
+  {
+   "op": 12,
+   "name": "LabelTable",
+   "layout": "L",
+   "operands": [
+    "labels"
+   ],
+   "stock_ue3": 12,
+   "remapped": false,
+   "rl_only": false,
+   "uses": 7,
+   "note": ""
+  },
+  {
+   "op": 13,
+   "name": "GotoLabel",
+   "layout": "E",
+   "operands": [
+    "expr"
+   ],
+   "stock_ue3": 13,
+   "remapped": false,
+   "rl_only": false,
+   "uses": 2,
+   "note": ""
+  },
+  {
+   "op": 14,
+   "name": "EatReturnValue",
+   "layout": "RE",
+   "operands": [
+    "objref",
+    "expr"
+   ],
+   "stock_ue3": 14,
+   "remapped": false,
+   "rl_only": false,
+   "uses": 537,
+   "note": ""
+  },
+  {
+   "op": 15,
+   "name": "Let",
+   "layout": "EE",
+   "operands": [
+    "expr",
+    "expr"
+   ],
+   "stock_ue3": 15,
+   "remapped": false,
+   "rl_only": false,
+   "uses": 26741,
+   "note": ""
+  },
+  {
+   "op": 16,
+   "name": "DynArrayElement",
+   "layout": "EE",
+   "operands": [
+    "expr",
+    "expr"
+   ],
+   "stock_ue3": 16,
+   "remapped": false,
+   "rl_only": false,
+   "uses": 0,
+   "note": ""
+  },
+  {
+   "op": 17,
+   "name": "New",
+   "layout": "EEEEE",
+   "operands": [
+    "expr",
+    "expr",
+    "expr",
+    "expr",
+    "expr"
+   ],
+   "stock_ue3": 17,
+   "remapped": false,
+   "rl_only": false,
+   "uses": 1328,
+   "note": ""
+  },
+  {
+   "op": 18,
+   "name": "ClassContext",
+   "layout": "BESRBE",
+   "operands": [
+    "u8",
+    "expr",
+    "u16 skip",
+    "objref",
+    "u8",
+    "expr"
+   ],
+   "stock_ue3": 18,
+   "remapped": false,
+   "rl_only": false,
+   "uses": 6022,
+   "note": "same extra leading flag byte as Context"
+  },
+  {
+   "op": 19,
+   "name": "MetaCast",
+   "layout": "RE",
+   "operands": [
+    "objref",
+    "expr"
+   ],
+   "stock_ue3": 19,
+   "remapped": false,
+   "rl_only": false,
+   "uses": 28,
+   "note": ""
+  },
+  {
+   "op": 20,
+   "name": "LetBool",
+   "layout": "EE",
+   "operands": [
+    "expr",
+    "expr"
+   ],
+   "stock_ue3": 20,
+   "remapped": false,
+   "rl_only": false,
+   "uses": 3822,
+   "note": ""
+  },
+  {
+   "op": 21,
+   "name": "EndParmValue",
+   "layout": "",
+   "operands": [],
+   "stock_ue3": 21,
+   "remapped": false,
+   "rl_only": false,
+   "uses": 0,
+   "note": ""
+  },
+  {
+   "op": 22,
+   "name": "EndFunctionParms",
+   "layout": "",
+   "operands": [],
+   "stock_ue3": 22,
+   "remapped": false,
+   "rl_only": false,
+   "uses": 0,
+   "note": ""
+  },
+  {
+   "op": 23,
+   "name": "Self",
+   "layout": "",
+   "operands": [],
+   "stock_ue3": 23,
+   "remapped": false,
+   "rl_only": false,
+   "uses": 3394,
+   "note": ""
+  },
+  {
+   "op": 24,
+   "name": "Skip",
+   "layout": "SE",
+   "operands": [
+    "u16 skip",
+    "expr"
+   ],
+   "stock_ue3": 24,
+   "remapped": false,
+   "rl_only": false,
+   "uses": 5204,
+   "note": ""
+  },
+  {
+   "op": 25,
+   "name": "Context",
+   "layout": "BESRBE",
+   "operands": [
+    "u8",
+    "expr",
+    "u16 skip",
+    "objref",
+    "u8",
+    "expr"
+   ],
+   "stock_ue3": 25,
+   "remapped": false,
+   "rl_only": false,
+   "uses": 55700,
+   "note": "RL adds a leading u8 flag (1 = printed as ?. safe access); R = field property on reads, 0 on writes/closure captures"
+  },
+  {
+   "op": 26,
+   "name": "ArrayElement",
+   "layout": "EE",
+   "operands": [
+    "expr",
+    "expr"
+   ],
+   "stock_ue3": 26,
+   "remapped": false,
+   "rl_only": false,
+   "uses": 761,
+   "note": ""
+  },
+  {
+   "op": 27,
+   "name": "VirtualFunction",
+   "layout": "NP",
+   "operands": [
+    "name",
+    "args..0x16"
+   ],
+   "stock_ue3": 27,
+   "remapped": false,
+   "rl_only": false,
+   "uses": 5002,
+   "note": ""
+  },
+  {
+   "op": 28,
+   "name": "FinalFunction",
+   "layout": "RP",
+   "operands": [
+    "objref",
+    "args..0x16"
+   ],
+   "stock_ue3": 28,
+   "remapped": false,
+   "rl_only": false,
+   "uses": 39447,
+   "note": ""
+  },
+  {
+   "op": 29,
+   "name": "IntConst",
+   "layout": "I",
+   "operands": [
+    "i32"
+   ],
+   "stock_ue3": 29,
+   "remapped": false,
+   "rl_only": false,
+   "uses": 2253,
+   "note": ""
+  },
+  {
+   "op": 30,
+   "name": "FloatConst",
+   "layout": "F",
+   "operands": [
+    "f32"
+   ],
+   "stock_ue3": 30,
+   "remapped": false,
+   "rl_only": false,
+   "uses": 2750,
+   "note": ""
+  },
+  {
+   "op": 31,
+   "name": "StringConst",
+   "layout": "Z",
+   "operands": [
+    "cstr"
+   ],
+   "stock_ue3": 31,
+   "remapped": false,
+   "rl_only": false,
+   "uses": 10276,
+   "note": ""
+  },
+  {
+   "op": 32,
+   "name": "ObjectConst",
+   "layout": "R",
+   "operands": [
+    "objref"
+   ],
+   "stock_ue3": 32,
+   "remapped": false,
+   "rl_only": false,
+   "uses": 10545,
+   "note": ""
+  },
+  {
+   "op": 33,
+   "name": "NameConst",
+   "layout": "N",
+   "operands": [
+    "name"
+   ],
+   "stock_ue3": 33,
+   "remapped": false,
+   "rl_only": false,
+   "uses": 4569,
+   "note": ""
+  },
+  {
+   "op": 34,
+   "name": "RotationConst",
+   "layout": "III",
+   "operands": [
+    "i32",
+    "i32",
+    "i32"
+   ],
+   "stock_ue3": 34,
+   "remapped": false,
+   "rl_only": false,
+   "uses": 54,
+   "note": ""
+  },
+  {
+   "op": 35,
+   "name": "VectorConst",
+   "layout": "FFF",
+   "operands": [
+    "f32",
+    "f32",
+    "f32"
+   ],
+   "stock_ue3": 35,
+   "remapped": false,
+   "rl_only": false,
+   "uses": 246,
+   "note": ""
+  },
+  {
+   "op": 36,
+   "name": "ByteConst",
+   "layout": "B",
+   "operands": [
+    "u8"
+   ],
+   "stock_ue3": 36,
+   "remapped": false,
+   "rl_only": false,
+   "uses": 4199,
+   "note": ""
+  },
+  {
+   "op": 37,
+   "name": "IntZero",
+   "layout": "",
+   "operands": [],
+   "stock_ue3": 37,
+   "remapped": false,
+   "rl_only": false,
+   "uses": 5300,
+   "note": ""
+  },
+  {
+   "op": 38,
+   "name": "IntOne",
+   "layout": "",
+   "operands": [],
+   "stock_ue3": 38,
+   "remapped": false,
+   "rl_only": false,
+   "uses": 1992,
+   "note": ""
+  },
+  {
+   "op": 39,
+   "name": "True",
+   "layout": "",
+   "operands": [],
+   "stock_ue3": 39,
+   "remapped": false,
+   "rl_only": false,
+   "uses": 3508,
+   "note": ""
+  },
+  {
+   "op": 40,
+   "name": "False",
+   "layout": "",
+   "operands": [],
+   "stock_ue3": 40,
+   "remapped": false,
+   "rl_only": false,
+   "uses": 4799,
+   "note": ""
+  },
+  {
+   "op": 41,
+   "name": "NativeParm",
+   "layout": "R",
+   "operands": [
+    "objref"
+   ],
+   "stock_ue3": 41,
+   "remapped": false,
+   "rl_only": false,
+   "uses": 5994,
+   "note": ""
+  },
+  {
+   "op": 42,
+   "name": "NoObject",
+   "layout": "",
+   "operands": [],
+   "stock_ue3": 42,
+   "remapped": false,
+   "rl_only": false,
+   "uses": 8237,
+   "note": ""
+  },
+  {
+   "op": 43,
+   "name": "LocalVariable",
+   "layout": "R",
+   "operands": [
+    "objref"
+   ],
+   "stock_ue3": 0,
+   "remapped": true,
+   "rl_only": false,
+   "uses": 92360,
+   "note": ""
+  },
+  {
+   "op": 44,
+   "name": "IntConstByte",
+   "layout": "B",
+   "operands": [
+    "u8"
+   ],
+   "stock_ue3": 44,
+   "remapped": false,
+   "rl_only": false,
+   "uses": 1410,
+   "note": ""
+  },
+  {
+   "op": 45,
+   "name": "BoolVariable",
+   "layout": "E",
+   "operands": [
+    "expr"
+   ],
+   "stock_ue3": 45,
+   "remapped": false,
+   "rl_only": false,
+   "uses": 11334,
+   "note": ""
+  },
+  {
+   "op": 46,
+   "name": "DynamicCast",
+   "layout": "RE",
+   "operands": [
+    "objref",
+    "expr"
+   ],
+   "stock_ue3": 46,
+   "remapped": false,
+   "rl_only": false,
+   "uses": 3556,
+   "note": ""
+  },
+  {
+   "op": 47,
+   "name": "Iterator",
+   "layout": "EJ",
+   "operands": [
+    "expr",
+    "u16 target"
+   ],
+   "stock_ue3": 47,
+   "remapped": false,
+   "rl_only": false,
+   "uses": 342,
+   "note": ""
+  },
+  {
+   "op": 48,
+   "name": "IteratorPop",
+   "layout": "",
+   "operands": [],
+   "stock_ue3": 48,
+   "remapped": false,
+   "rl_only": false,
+   "uses": 1947,
+   "note": ""
+  },
+  {
+   "op": 49,
+   "name": "IteratorNext",
+   "layout": "",
+   "operands": [],
+   "stock_ue3": 49,
+   "remapped": false,
+   "rl_only": false,
+   "uses": 1862,
+   "note": ""
+  },
+  {
+   "op": 50,
+   "name": "StructCmpEq",
+   "layout": "REE",
+   "operands": [
+    "objref",
+    "expr",
+    "expr"
+   ],
+   "stock_ue3": 50,
+   "remapped": false,
+   "rl_only": false,
+   "uses": 57,
+   "note": ""
+  },
+  {
+   "op": 51,
+   "name": "StructCmpNe",
+   "layout": "REE",
+   "operands": [
+    "objref",
+    "expr",
+    "expr"
+   ],
+   "stock_ue3": 51,
+   "remapped": false,
+   "rl_only": false,
+   "uses": 33,
+   "note": ""
+  },
+  {
+   "op": 52,
+   "name": "UnicodeStringConst",
+   "layout": "U",
+   "operands": [
+    "wstr"
+   ],
+   "stock_ue3": 52,
+   "remapped": false,
+   "rl_only": false,
+   "uses": 4,
+   "note": ""
+  },
+  {
+   "op": 53,
+   "name": "StructMember",
+   "layout": "RRBBE",
+   "operands": [
+    "objref",
+    "objref",
+    "u8",
+    "u8",
+    "expr"
+   ],
+   "stock_ue3": 53,
+   "remapped": false,
+   "rl_only": false,
+   "uses": 16880,
+   "note": "second u8 is 1 when the member is written (assignment target / out arg)"
+  },
+  {
+   "op": 54,
+   "name": null,
+   "uses": 0
+  },
+  {
+   "op": 55,
+   "name": "GlobalFunction",
+   "layout": "NP",
+   "operands": [
+    "name",
+    "args..0x16"
+   ],
+   "stock_ue3": 55,
+   "remapped": false,
+   "rl_only": false,
+   "uses": 44,
+   "note": ""
+  },
+  {
+   "op": 56,
+   "name": "PrimitiveCast",
+   "layout": "BE",
+   "operands": [
+    "u8",
+    "expr"
+   ],
+   "stock_ue3": 56,
+   "remapped": false,
+   "rl_only": false,
+   "uses": 10792,
+   "note": ""
+  },
+  {
+   "op": 57,
+   "name": null,
+   "uses": 0
+  },
+  {
+   "op": 58,
+   "name": "ReturnNothing",
+   "layout": "R",
+   "operands": [
+    "objref"
+   ],
+   "stock_ue3": 58,
+   "remapped": false,
+   "rl_only": false,
+   "uses": 8127,
+   "note": ""
+  },
+  {
+   "op": 59,
+   "name": "EqualEqual_DelDel",
+   "layout": "EET",
+   "operands": [
+    "expr",
+    "expr",
+    "0x16"
+   ],
+   "stock_ue3": 59,
+   "remapped": false,
+   "rl_only": false,
+   "uses": 7,
+   "note": ""
+  },
+  {
+   "op": 60,
+   "name": "NotEqual_DelDel",
+   "layout": "EET",
+   "operands": [
+    "expr",
+    "expr",
+    "0x16"
+   ],
+   "stock_ue3": 60,
+   "remapped": false,
+   "rl_only": false,
+   "uses": 37,
+   "note": ""
+  },
+  {
+   "op": 61,
+   "name": "EqualEqual_DelFunc",
+   "layout": "EET",
+   "operands": [
+    "expr",
+    "expr",
+    "0x16"
+   ],
+   "stock_ue3": 61,
+   "remapped": false,
+   "rl_only": false,
+   "uses": 0,
+   "note": ""
+  },
+  {
+   "op": 62,
+   "name": "NotEqual_DelFunc",
+   "layout": "EET",
+   "operands": [
+    "expr",
+    "expr",
+    "0x16"
+   ],
+   "stock_ue3": 62,
+   "remapped": false,
+   "rl_only": false,
+   "uses": 0,
+   "note": ""
+  },
+  {
+   "op": 63,
+   "name": "EmptyDelegate",
+   "layout": "",
+   "operands": [],
+   "stock_ue3": 63,
+   "remapped": false,
+   "rl_only": false,
+   "uses": 43,
+   "note": ""
+  },
+  {
+   "op": 64,
+   "name": null,
+   "uses": 0
+  },
+  {
+   "op": 65,
+   "name": null,
+   "uses": 0
+  },
+  {
+   "op": 66,
+   "name": "DelegateFunction",
+   "layout": "BRNP",
+   "operands": [
+    "u8",
+    "objref",
+    "name",
+    "args..0x16"
+   ],
+   "stock_ue3": 66,
+   "remapped": false,
+   "rl_only": false,
+   "uses": 1461,
+   "note": ""
+  },
+  {
+   "op": 67,
+   "name": "DelegateProperty",
+   "layout": "NR",
+   "operands": [
+    "name",
+    "objref"
+   ],
+   "stock_ue3": 67,
+   "remapped": false,
+   "rl_only": false,
+   "uses": 4658,
+   "note": ""
+  },
+  {
+   "op": 68,
+   "name": "LetDelegate",
+   "layout": "EE",
+   "operands": [
+    "expr",
+    "expr"
+   ],
+   "stock_ue3": 68,
+   "remapped": false,
+   "rl_only": false,
+   "uses": 439,
+   "note": ""
+  },
+  {
+   "op": 69,
+   "name": "Conditional",
+   "layout": "ESESE",
+   "operands": [
+    "expr",
+    "u16 skip",
+    "expr",
+    "u16 skip",
+    "expr"
+   ],
+   "stock_ue3": 69,
+   "remapped": false,
+   "rl_only": false,
+   "uses": 949,
+   "note": ""
+  },
+  {
+   "op": 70,
+   "name": "LocalOutVariable",
+   "layout": "R",
+   "operands": [
+    "objref"
+   ],
+   "stock_ue3": 72,
+   "remapped": true,
+   "rl_only": false,
+   "uses": 4232,
+   "note": ""
+  },
+  {
+   "op": 71,
+   "name": "DefaultParmValue",
+   "layout": "SEV",
+   "operands": [
+    "u16 skip",
+    "expr",
+    "0x15"
+   ],
+   "stock_ue3": 73,
+   "remapped": true,
+   "rl_only": false,
+   "uses": 932,
+   "note": ""
+  },
+  {
+   "op": 72,
+   "name": "EmptyParmValue",
+   "layout": "",
+   "operands": [],
+   "stock_ue3": 74,
+   "remapped": true,
+   "rl_only": false,
+   "uses": 12980,
+   "note": ""
+  },
+  {
+   "op": 73,
+   "name": "InstanceDelegate",
+   "layout": "N",
+   "operands": [
+    "name"
+   ],
+   "stock_ue3": 75,
+   "remapped": true,
+   "rl_only": false,
+   "uses": 2285,
+   "note": ""
+  },
+  {
+   "op": 74,
+   "name": "InterfaceContext",
+   "layout": "E",
+   "operands": [
+    "expr"
+   ],
+   "stock_ue3": 81,
+   "remapped": true,
+   "rl_only": false,
+   "uses": 815,
+   "note": ""
+  },
+  {
+   "op": 75,
+   "name": "InterfaceCast",
+   "layout": "RE",
+   "operands": [
+    "objref",
+    "expr"
+   ],
+   "stock_ue3": 82,
+   "remapped": true,
+   "rl_only": false,
+   "uses": 368,
+   "note": ""
+  },
+  {
+   "op": 76,
+   "name": "EndOfScript",
+   "layout": "",
+   "operands": [],
+   "stock_ue3": 83,
+   "remapped": true,
+   "rl_only": false,
+   "uses": 29738,
+   "note": ""
+  },
+  {
+   "op": 77,
+   "name": "ForEachRef",
+   "layout": "JE",
+   "operands": [
+    "u16 target",
+    "expr"
+   ],
+   "stock_ue3": null,
+   "remapped": false,
+   "rl_only": true,
+   "uses": 3,
+   "note": "RL-only: foreach-by-reference wrapper around an array iterator"
+  },
+  {
+   "op": 78,
+   "name": null,
+   "uses": 0
+  },
+  {
+   "op": 79,
+   "name": null,
+   "uses": 0
+  },
+  {
+   "op": 80,
+   "name": "EventAddOnce",
+   "layout": "EE",
+   "operands": [
+    "expr",
+    "expr"
+   ],
+   "stock_ue3": null,
+   "remapped": false,
+   "rl_only": true,
+   "uses": 142,
+   "note": "RL-only: event subscribe variant (inferred: one-shot)"
+  },
+  {
+   "op": 81,
+   "name": "EventRemove",
+   "layout": "EE",
+   "operands": [
+    "expr",
+    "expr"
+   ],
+   "stock_ue3": null,
+   "remapped": false,
+   "rl_only": true,
+   "uses": 703,
+   "note": "RL-only: multicast event unsubscribe (-=)"
+  },
+  {
+   "op": 82,
+   "name": "EventAdd",
+   "layout": "EE",
+   "operands": [
+    "expr",
+    "expr"
+   ],
+   "stock_ue3": null,
+   "remapped": false,
+   "rl_only": true,
+   "uses": 1808,
+   "note": "RL-only: multicast event subscribe (+=)"
+  },
+  {
+   "op": 83,
+   "name": null,
+   "uses": 0
+  },
+  {
+   "op": 84,
+   "name": "StructInit",
+   "layout": "PE",
+   "operands": [
+    "args..0x16",
+    "expr"
+   ],
+   "stock_ue3": null,
+   "remapped": false,
+   "rl_only": true,
+   "uses": 655,
+   "note": "RL-only. Struct literal: init statements until 0x16, then the temp variable"
+  },
+  {
+   "op": 85,
+   "name": "StrLen",
+   "layout": "E",
+   "operands": [
+    "expr"
+   ],
+   "stock_ue3": null,
+   "remapped": false,
+   "rl_only": true,
+   "uses": 237,
+   "note": "RL-only intrinsic: string length"
+  },
+  {
+   "op": 86,
+   "name": "NoneCoalesce",
+   "layout": "RESE",
+   "operands": [
+    "objref",
+    "expr",
+    "u16 skip",
+    "expr"
+   ],
+   "stock_ue3": null,
+   "remapped": false,
+   "rl_only": true,
+   "uses": 106,
+   "note": "RL-only. a ?? b: temp local, a, skip, b"
+  },
+  {
+   "op": 87,
+   "name": "DynArray",
+   "layout": "D",
+   "operands": [
+    "u8 subop + ..."
+   ],
+   "stock_ue3": null,
+   "remapped": false,
+   "rl_only": false,
+   "uses": 16504,
+   "note": "RL-only. All dynamic-array intrinsics moved under one token with a sub-op byte (see ARRAY_OPS)"
+  },
+  {
+   "op": 88,
+   "name": "TempResult",
+   "layout": "EE",
+   "operands": [
+    "expr",
+    "expr"
+   ],
+   "stock_ue3": null,
+   "remapped": false,
+   "rl_only": true,
+   "uses": 70,
+   "note": "RL-only. Stores a call result in a temp local so an array op can be applied to it"
+  },
+  {
+   "op": 89,
+   "name": "QWordConst",
+   "layout": "Q",
+   "operands": [
+    "i64"
+   ],
+   "stock_ue3": null,
+   "remapped": false,
+   "rl_only": true,
+   "uses": 118,
+   "note": "RL-only: 64-bit unsigned literal"
+  },
+  {
+   "op": 90,
+   "name": "ObjectInit",
+   "layout": "EESP",
+   "operands": [
+    "expr",
+    "expr",
+    "u16 skip",
+    "args..0x16"
+   ],
+   "stock_ue3": null,
+   "remapped": false,
+   "rl_only": true,
+   "uses": 76,
+   "note": "RL-only. new-with-initializer block: temp, new-expr, skip, statements..0x16"
+  },
+  {
+   "op": 91,
+   "name": "LocalDecl",
+   "layout": "EE",
+   "operands": [
+    "expr",
+    "expr"
+   ],
+   "stock_ue3": null,
+   "remapped": false,
+   "rl_only": true,
+   "uses": 1295,
+   "note": "RL-only. Inline local declaration: initializer (or Nothing), variable"
+  },
+  {
+   "op": 92,
+   "name": "StructSerialize",
+   "layout": "E",
+   "operands": [
+    "expr"
+   ],
+   "stock_ue3": null,
+   "remapped": false,
+   "rl_only": true,
+   "uses": 20,
+   "note": "RL-only: struct -> JSON/string serialization"
+  },
+  {
+   "op": 93,
+   "name": "StateStub",
+   "layout": "N",
+   "operands": [
+    "name"
+   ],
+   "stock_ue3": null,
+   "remapped": false,
+   "rl_only": true,
+   "uses": 221,
+   "note": "RL-only: class-level stub for a function that only exists in states"
+  },
+  {
+   "op": 94,
+   "name": "RValue",
+   "layout": "E",
+   "operands": [
+    "expr"
+   ],
+   "stock_ue3": null,
+   "remapped": false,
+   "rl_only": true,
+   "uses": 44446,
+   "note": "RL-only. Wraps a member-access chain that dereferences an object (Context) when its value is read"
+  },
+  {
+   "op": 95,
+   "name": null,
+   "uses": 0
+  },
+  {
+   "op": 96,
+   "name": "SQWordConst",
+   "layout": "Q",
+   "operands": [
+    "i64"
+   ],
+   "stock_ue3": null,
+   "remapped": false,
+   "rl_only": true,
+   "uses": 7,
+   "note": "RL-only: 64-bit signed literal"
+  },
+  {
+   "op": 97,
+   "name": null,
+   "uses": 0
+  },
+  {
+   "op": 98,
+   "name": null,
+   "uses": 0
+  },
+  {
+   "op": 99,
+   "name": null,
+   "uses": 0
+  },
+  {
+   "op": 100,
+   "name": null,
+   "uses": 0
+  },
+  {
+   "op": 101,
+   "name": null,
+   "uses": 0
+  },
+  {
+   "op": 102,
+   "name": null,
+   "uses": 0
+  },
+  {
+   "op": 103,
+   "name": null,
+   "uses": 0
+  },
+  {
+   "op": 104,
+   "name": null,
+   "uses": 0
+  },
+  {
+   "op": 105,
+   "name": null,
+   "uses": 0
+  },
+  {
+   "op": 106,
+   "name": null,
+   "uses": 0
+  },
+  {
+   "op": 107,
+   "name": null,
+   "uses": 0
+  },
+  {
+   "op": 108,
+   "name": null,
+   "uses": 0
+  },
+  {
+   "op": 109,
+   "name": null,
+   "uses": 0
+  },
+  {
+   "op": 110,
+   "name": null,
+   "uses": 0
+  },
+  {
+   "op": 111,
+   "name": null,
+   "uses": 0
+  }
+ ],
+ "array_ops": [
+  {
+   "sub": 0,
+   "name": "Element",
+   "layout": "BEE",
+   "operands": [
+    "u8",
+    "expr",
+    "expr"
+   ],
+   "uses": 6662
+  },
+  {
+   "sub": 1,
+   "name": "Length",
+   "layout": "E",
+   "operands": [
+    "expr"
+   ],
+   "uses": 3332
+  },
+  {
+   "sub": 2,
+   "name": "Insert",
+   "layout": "EP",
+   "operands": [
+    "expr",
+    "args..0x16"
+   ],
+   "uses": 13
+  },
+  {
+   "sub": 3,
+   "name": "Remove",
+   "layout": "EP",
+   "operands": [
+    "expr",
+    "args..0x16"
+   ],
+   "uses": 395
+  },
+  {
+   "sub": 4,
+   "name": "Find",
+   "layout": "EBSP",
+   "operands": [
+    "expr",
+    "u8",
+    "u16 skip",
+    "args..0x16"
+   ],
+   "uses": 606
+  },
+  {
+   "sub": 5,
+   "name": "FindStruct",
+   "layout": "EBSP",
+   "operands": [
+    "expr",
+    "u8",
+    "u16 skip",
+    "args..0x16"
+   ],
+   "uses": 671
+  },
+  {
+   "sub": 6,
+   "name": "Op06",
+   "layout": "EP",
+   "operands": [
+    "expr",
+    "args..0x16"
+   ],
+   "uses": 86
+  },
+  {
+   "sub": 7,
+   "name": "AddItem",
+   "layout": "ESP",
+   "operands": [
+    "expr",
+    "u16 skip",
+    "args..0x16"
+   ],
+   "uses": 1131
+  },
+  {
+   "sub": 8,
+   "name": "RemoveItem",
+   "layout": "ESP",
+   "operands": [
+    "expr",
+    "u16 skip",
+    "args..0x16"
+   ],
+   "uses": 213
+  },
+  {
+   "sub": 9,
+   "name": "InsertItem",
+   "layout": "ESP",
+   "operands": [
+    "expr",
+    "u16 skip",
+    "args..0x16"
+   ],
+   "uses": 28
+  },
+  {
+   "sub": 10,
+   "name": "Iterator",
+   "layout": "EEEJ",
+   "operands": [
+    "expr",
+    "expr",
+    "expr",
+    "u16 target"
+   ],
+   "uses": 1316
+  },
+  {
+   "sub": 11,
+   "name": "Op0B",
+   "layout": "ESP",
+   "operands": [
+    "expr",
+    "u16 skip",
+    "args..0x16"
+   ],
+   "uses": 13
+  },
+  {
+   "sub": 12,
+   "name": "Op0C",
+   "layout": "ESP",
+   "operands": [
+    "expr",
+    "u16 skip",
+    "args..0x16"
+   ],
+   "uses": 42
+  },
+  {
+   "sub": 13,
+   "name": "Op0D",
+   "layout": "ESP",
+   "operands": [
+    "expr",
+    "u16 skip",
+    "args..0x16"
+   ],
+   "uses": 116
+  },
+  {
+   "sub": 14,
+   "name": "Sort",
+   "layout": "ESP",
+   "operands": [
+    "expr",
+    "u16 skip",
+    "args..0x16"
+   ],
+   "uses": 35
+  },
+  {
+   "sub": 15,
+   "name": "Op0F",
+   "layout": "ESP",
+   "operands": [
+    "expr",
+    "u16 skip",
+    "args..0x16"
+   ],
+   "uses": 3
+  },
+  {
+   "sub": 32,
+   "name": "Op20",
+   "layout": "ESERTE",
+   "operands": [
+    "expr",
+    "u16 skip",
+    "expr",
+    "objref",
+    "0x16",
+    "expr"
+   ],
+   "uses": 44
+  },
+  {
+   "sub": 33,
+   "name": "Op21",
+   "layout": "ESERTE",
+   "operands": [
+    "expr",
+    "u16 skip",
+    "expr",
+    "objref",
+    "0x16",
+    "expr"
+   ],
+   "uses": 320
+  },
+  {
+   "sub": 34,
+   "name": "Op22",
+   "layout": "ESERTE",
+   "operands": [
+    "expr",
+    "u16 skip",
+    "expr",
+    "objref",
+    "0x16",
+    "expr"
+   ],
+   "uses": 274
+  },
+  {
+   "sub": 35,
+   "name": "Op23",
+   "layout": "ESERETE",
+   "operands": [
+    "expr",
+    "u16 skip",
+    "expr",
+    "objref",
+    "expr",
+    "0x16",
+    "expr"
+   ],
+   "uses": 10
+  },
+  {
+   "sub": 36,
+   "name": "Op24",
+   "layout": "ESP",
+   "operands": [
+    "expr",
+    "u16 skip",
+    "args..0x16"
+   ],
+   "uses": 200
+  },
+  {
+   "sub": 37,
+   "name": "Op25",
+   "layout": "ESP",
+   "operands": [
+    "expr",
+    "u16 skip",
+    "args..0x16"
+   ],
+   "uses": 20
+  },
+  {
+   "sub": 38,
+   "name": "Op26",
+   "layout": "ESP",
+   "operands": [
+    "expr",
+    "u16 skip",
+    "args..0x16"
+   ],
+   "uses": 118
+  },
+  {
+   "sub": 39,
+   "name": "Op27",
+   "layout": "ESESRTE",
+   "operands": [
+    "expr",
+    "u16 skip",
+    "expr",
+    "u16 skip",
+    "objref",
+    "0x16",
+    "expr"
+   ],
+   "uses": 15
+  },
+  {
+   "sub": 40,
+   "name": "Literal",
+   "layout": "EWPE",
+   "operands": [
+    "expr",
+    "u16",
+    "args..0x16",
+    "expr"
+   ],
+   "uses": 223
+  },
+  {
+   "sub": 41,
+   "name": "Op29",
+   "layout": "ESP",
+   "operands": [
+    "expr",
+    "u16 skip",
+    "args..0x16"
+   ],
+   "uses": 344
+  },
+  {
+   "sub": 42,
+   "name": "Op2A",
+   "layout": "ESRTE",
+   "operands": [
+    "expr",
+    "u16 skip",
+    "objref",
+    "0x16",
+    "expr"
+   ],
+   "uses": 32
+  },
+  {
+   "sub": 43,
+   "name": "Op2B",
+   "layout": "ESP",
+   "operands": [
+    "expr",
+    "u16 skip",
+    "args..0x16"
+   ],
+   "uses": 97
+  },
+  {
+   "sub": 44,
+   "name": "Op2C",
+   "layout": "ESEWT",
+   "operands": [
+    "expr",
+    "u16 skip",
+    "expr",
+    "u16",
+    "0x16"
+   ],
+   "uses": 14
+  },
+  {
+   "sub": 46,
+   "name": "Op2E",
+   "layout": "ESERTE",
+   "operands": [
+    "expr",
+    "u16 skip",
+    "expr",
+    "objref",
+    "0x16",
+    "expr"
+   ],
+   "uses": 33
+  },
+  {
+   "sub": 47,
+   "name": "Op2F",
+   "layout": "ESERTE",
+   "operands": [
+    "expr",
+    "u16 skip",
+    "expr",
+    "objref",
+    "0x16",
+    "expr"
+   ],
+   "uses": 14
+  },
+  {
+   "sub": 48,
+   "name": "Op30",
+   "layout": "ESP",
+   "operands": [
+    "expr",
+    "u16 skip",
+    "args..0x16"
+   ],
+   "uses": 21
+  },
+  {
+   "sub": 49,
+   "name": "Op31",
+   "layout": "ESESRTE",
+   "operands": [
+    "expr",
+    "u16 skip",
+    "expr",
+    "u16 skip",
+    "objref",
+    "0x16",
+    "expr"
+   ],
+   "uses": 20
+  },
+  {
+   "sub": 50,
+   "name": "Op32",
+   "layout": "ESESRTE",
+   "operands": [
+    "expr",
+    "u16 skip",
+    "expr",
+    "u16 skip",
+    "objref",
+    "0x16",
+    "expr"
+   ],
+   "uses": 10
+  },
+  {
+   "sub": 51,
+   "name": "Op33",
+   "layout": "ESESRTE",
+   "operands": [
+    "expr",
+    "u16 skip",
+    "expr",
+    "u16 skip",
+    "objref",
+    "0x16",
+    "expr"
+   ],
+   "uses": 30
+  },
+  {
+   "sub": 52,
+   "name": "Op34",
+   "layout": "E",
+   "operands": [
+    "expr"
+   ],
+   "uses": 2
+  },
+  {
+   "sub": 53,
+   "name": "Op35",
+   "layout": "BEE",
+   "operands": [
+    "u8",
+    "expr",
+    "expr"
+   ],
+   "uses": 1
+  }
+ ],
+ "casts": [
+  {
+   "code": 54,
+   "from": "interface",
+   "to": "object",
+   "uses": 24
+  },
+  {
+   "code": 57,
+   "from": "rotator",
+   "to": "vector",
+   "uses": 169
+  },
+  {
+   "code": 58,
+   "from": "byte",
+   "to": "int",
+   "uses": 3875
+  },
+  {
+   "code": 59,
+   "from": "byte",
+   "to": "bool",
+   "uses": 0
+  },
+  {
+   "code": 60,
+   "from": "byte",
+   "to": "float",
+   "uses": 19
+  },
+  {
+   "code": 61,
+   "from": "int",
+   "to": "byte",
+   "uses": 444
+  },
+  {
+   "code": 62,
+   "from": "int",
+   "to": "bool",
+   "uses": 0
+  },
+  {
+   "code": 63,
+   "from": "int",
+   "to": "float",
+   "uses": 1023
+  },
+  {
+   "code": 64,
+   "from": "bool",
+   "to": "byte",
+   "uses": 5
+  },
+  {
+   "code": 65,
+   "from": "bool",
+   "to": "int",
+   "uses": 3
+  },
+  {
+   "code": 66,
+   "from": "bool",
+   "to": "float",
+   "uses": 0
+  },
+  {
+   "code": 67,
+   "from": "float",
+   "to": "byte",
+   "uses": 16
+  },
+  {
+   "code": 68,
+   "from": "float",
+   "to": "int",
+   "uses": 279
+  },
+  {
+   "code": 69,
+   "from": "float",
+   "to": "bool",
+   "uses": 0
+  },
+  {
+   "code": 71,
+   "from": "object",
+   "to": "bool",
+   "uses": 0
+  },
+  {
+   "code": 72,
+   "from": "name",
+   "to": "bool",
+   "uses": 0
+  },
+  {
+   "code": 73,
+   "from": "string",
+   "to": "byte",
+   "uses": 0
+  },
+  {
+   "code": 74,
+   "from": "string",
+   "to": "int",
+   "uses": 93
+  },
+  {
+   "code": 75,
+   "from": "string",
+   "to": "bool",
+   "uses": 26
+  },
+  {
+   "code": 76,
+   "from": "string",
+   "to": "float",
+   "uses": 7
+  },
+  {
+   "code": 77,
+   "from": "string",
+   "to": "vector",
+   "uses": 1
+  },
+  {
+   "code": 78,
+   "from": "string",
+   "to": "rotator",
+   "uses": 1
+  },
+  {
+   "code": 79,
+   "from": "vector",
+   "to": "bool",
+   "uses": 0
+  },
+  {
+   "code": 80,
+   "from": "vector",
+   "to": "rotator",
+   "uses": 118
+  },
+  {
+   "code": 81,
+   "from": "rotator",
+   "to": "bool",
+   "uses": 0
+  },
+  {
+   "code": 82,
+   "from": "byte",
+   "to": "string",
+   "uses": 238
+  },
+  {
+   "code": 83,
+   "from": "int",
+   "to": "string",
+   "uses": 841
+  },
+  {
+   "code": 84,
+   "from": "bool",
+   "to": "string",
+   "uses": 304
+  },
+  {
+   "code": 85,
+   "from": "float",
+   "to": "string",
+   "uses": 192
+  },
+  {
+   "code": 86,
+   "from": "object",
+   "to": "string",
+   "uses": 721
+  },
+  {
+   "code": 87,
+   "from": "name",
+   "to": "string",
+   "uses": 1292
+  },
+  {
+   "code": 88,
+   "from": "vector",
+   "to": "string",
+   "uses": 30
+  },
+  {
+   "code": 89,
+   "from": "rotator",
+   "to": "string",
+   "uses": 9
+  },
+  {
+   "code": 90,
+   "from": "delegate",
+   "to": "string",
+   "uses": 12
+  },
+  {
+   "code": 96,
+   "from": "string",
+   "to": "name",
+   "uses": 134
+  },
+  {
+   "code": 97,
+   "from": "qword",
+   "to": "int",
+   "uses": 15
+  },
+  {
+   "code": 98,
+   "from": "int",
+   "to": "qword",
+   "uses": 34
+  },
+  {
+   "code": 99,
+   "from": "qword",
+   "to": "string",
+   "uses": 56
+  },
+  {
+   "code": 100,
+   "from": "string",
+   "to": "qword",
+   "uses": 3
+  },
+  {
+   "code": 101,
+   "from": "struct",
+   "to": "string",
+   "uses": 102
+  },
+  {
+   "code": 103,
+   "from": "uniquenetid",
+   "to": "string",
+   "uses": 656
+  },
+  {
+   "code": 104,
+   "from": "qword",
+   "to": "float",
+   "uses": 1
+  },
+  {
+   "code": 105,
+   "from": "float",
+   "to": "qword",
+   "uses": 1
+  },
+  {
+   "code": 113,
+   "from": "sqword",
+   "to": "int",
+   "uses": 32
+  },
+  {
+   "code": 114,
+   "from": "int",
+   "to": "sqword",
+   "uses": 9
+  },
+  {
+   "code": 115,
+   "from": "sqword",
+   "to": "string",
+   "uses": 1
+  },
+  {
+   "code": 117,
+   "from": "sqword",
+   "to": "float",
+   "uses": 3
+  },
+  {
+   "code": 120,
+   "from": "sqword",
+   "to": "qword",
+   "uses": 3
+  }
+ ],
+ "natives": [
+  {
+   "index": 128,
+   "encoding": "80",
+   "function": "Object.Left",
+   "friendly": "Left",
+   "operator": false,
+   "preoperator": false,
+   "precedence": 0,
+   "returns": "string",
+   "params": [
+    "string S",
+    "int I"
+   ],
+   "uses": 70
+  },
+  {
+   "index": 129,
+   "encoding": "81",
+   "function": "Object.Not_PreBool",
+   "friendly": "!",
+   "operator": true,
+   "preoperator": true,
+   "precedence": 0,
+   "returns": "bool",
+   "params": [
+    "bool A"
+   ],
+   "uses": 1790
+  },
+  {
+   "index": 130,
+   "encoding": "82",
+   "function": "Object.AndAnd_BoolBool",
+   "friendly": "&&",
+   "operator": true,
+   "preoperator": false,
+   "precedence": 30,
+   "returns": "bool",
+   "params": [
+    "bool A",
+    "bool B"
+   ],
+   "uses": 3698
+  },
+  {
+   "index": 131,
+   "encoding": "83",
+   "function": "Object.XorXor_BoolBool",
+   "friendly": "^^",
+   "operator": true,
+   "preoperator": false,
+   "precedence": 30,
+   "returns": "bool",
+   "params": [
+    "bool A",
+    "bool B"
+   ],
+   "uses": 4
+  },
+  {
+   "index": 132,
+   "encoding": "84",
+   "function": "Object.OrOr_BoolBool",
+   "friendly": "||",
+   "operator": true,
+   "preoperator": false,
+   "precedence": 32,
+   "returns": "bool",
+   "params": [
+    "bool A",
+    "bool B"
+   ],
+   "uses": 1506
+  },
+  {
+   "index": 133,
+   "encoding": "85",
+   "function": "Object.MultiplyEqual_ByteByte",
+   "friendly": "*=",
+   "operator": true,
+   "preoperator": false,
+   "precedence": 34,
+   "returns": "byte",
+   "params": [
+    "out byte A",
+    "byte B"
+   ],
+   "uses": 0
+  },
+  {
+   "index": 134,
+   "encoding": "86",
+   "function": "Object.DivideEqual_ByteByte",
+   "friendly": "/=",
+   "operator": true,
+   "preoperator": false,
+   "precedence": 34,
+   "returns": "byte",
+   "params": [
+    "out byte A",
+    "byte B"
+   ],
+   "uses": 0
+  },
+  {
+   "index": 135,
+   "encoding": "87",
+   "function": "Object.AddEqual_ByteByte",
+   "friendly": "+=",
+   "operator": true,
+   "preoperator": false,
+   "precedence": 34,
+   "returns": "byte",
+   "params": [
+    "out byte A",
+    "byte B"
+   ],
+   "uses": 9
+  },
+  {
+   "index": 136,
+   "encoding": "88",
+   "function": "Object.SubtractEqual_ByteByte",
+   "friendly": "-=",
+   "operator": true,
+   "preoperator": false,
+   "precedence": 34,
+   "returns": "byte",
+   "params": [
+    "out byte A",
+    "byte B"
+   ],
+   "uses": 3
+  },
+  {
+   "index": 137,
+   "encoding": "89",
+   "function": "Object.AddAdd_PreByte",
+   "friendly": "++",
+   "operator": true,
+   "preoperator": true,
+   "precedence": 0,
+   "returns": "byte",
+   "params": [
+    "out byte A"
+   ],
+   "uses": 2
+  },
+  {
+   "index": 138,
+   "encoding": "8A",
+   "function": "Object.SubtractSubtract_PreByte",
+   "friendly": "--",
+   "operator": true,
+   "preoperator": true,
+   "precedence": 0,
+   "returns": "byte",
+   "params": [
+    "out byte A"
+   ],
+   "uses": 0
+  },
+  {
+   "index": 139,
+   "encoding": "8B",
+   "function": "Object.AddAdd_Byte",
+   "friendly": "++",
+   "operator": true,
+   "preoperator": false,
+   "precedence": 0,
+   "returns": "byte",
+   "params": [
+    "out byte A"
+   ],
+   "uses": 7
+  },
+  {
+   "index": 140,
+   "encoding": "8C",
+   "function": "Object.SubtractSubtract_Byte",
+   "friendly": "--",
+   "operator": true,
+   "preoperator": false,
+   "precedence": 0,
+   "returns": "byte",
+   "params": [
+    "out byte A"
+   ],
+   "uses": 0
+  },
+  {
+   "index": 141,
+   "encoding": "8D",
+   "function": "Object.Complement_PreInt",
+   "friendly": "~",
+   "operator": true,
+   "preoperator": true,
+   "precedence": 0,
+   "returns": "int",
+   "params": [
+    "int A"
+   ],
+   "uses": 1
+  },
+  {
+   "index": 142,
+   "encoding": "8E",
+   "function": "Object.EqualEqual_RotatorRotator",
+   "friendly": "==",
+   "operator": true,
+   "preoperator": false,
+   "precedence": 24,
+   "returns": "bool",
+   "params": [
+    "Rotator A",
+    "Rotator B"
+   ],
+   "uses": 3
+  },
+  {
+   "index": 143,
+   "encoding": "8F",
+   "function": "Object.Subtract_PreInt",
+   "friendly": "-",
+   "operator": true,
+   "preoperator": true,
+   "precedence": 0,
+   "returns": "int",
+   "params": [
+    "int A"
+   ],
+   "uses": 11
+  },
+  {
+   "index": 144,
+   "encoding": "90",
+   "function": "Object.Multiply_IntInt",
+   "friendly": "*",
+   "operator": true,
+   "preoperator": false,
+   "precedence": 16,
+   "returns": "int",
+   "params": [
+    "int A",
+    "int B"
+   ],
+   "uses": 63
+  },
+  {
+   "index": 145,
+   "encoding": "91",
+   "function": "Object.Divide_IntInt",
+   "friendly": "/",
+   "operator": true,
+   "preoperator": false,
+   "precedence": 16,
+   "returns": "int",
+   "params": [
+    "int A",
+    "int B"
+   ],
+   "uses": 73
+  },
+  {
+   "index": 146,
+   "encoding": "92",
+   "function": "Object.Add_IntInt",
+   "friendly": "+",
+   "operator": true,
+   "preoperator": false,
+   "precedence": 20,
+   "returns": "int",
+   "params": [
+    "int A",
+    "int B"
+   ],
+   "uses": 460
+  },
+  {
+   "index": 147,
+   "encoding": "93",
+   "function": "Object.Subtract_IntInt",
+   "friendly": "-",
+   "operator": true,
+   "preoperator": false,
+   "precedence": 20,
+   "returns": "int",
+   "params": [
+    "int A",
+    "int B"
+   ],
+   "uses": 542
+  },
+  {
+   "index": 148,
+   "encoding": "94",
+   "function": "Object.LessLess_IntInt",
+   "friendly": "<<",
+   "operator": true,
+   "preoperator": false,
+   "precedence": 22,
+   "returns": "int",
+   "params": [
+    "int A",
+    "int B"
+   ],
+   "uses": 23
+  },
+  {
+   "index": 149,
+   "encoding": "95",
+   "function": "Object.GreaterGreater_IntInt",
+   "friendly": ">>",
+   "operator": true,
+   "preoperator": false,
+   "precedence": 22,
+   "returns": "int",
+   "params": [
+    "int A",
+    "int B"
+   ],
+   "uses": 6
+  },
+  {
+   "index": 150,
+   "encoding": "96",
+   "function": "Object.Less_IntInt",
+   "friendly": "<",
+   "operator": true,
+   "preoperator": false,
+   "precedence": 24,
+   "returns": "bool",
+   "params": [
+    "int A",
+    "int B"
+   ],
+   "uses": 1232
+  },
+  {
+   "index": 151,
+   "encoding": "97",
+   "function": "Object.Greater_IntInt",
+   "friendly": ">",
+   "operator": true,
+   "preoperator": false,
+   "precedence": 24,
+   "returns": "bool",
+   "params": [
+    "int A",
+    "int B"
+   ],
+   "uses": 1235
+  },
+  {
+   "index": 152,
+   "encoding": "98",
+   "function": "Object.LessEqual_IntInt",
+   "friendly": "<=",
+   "operator": true,
+   "preoperator": false,
+   "precedence": 24,
+   "returns": "bool",
+   "params": [
+    "int A",
+    "int B"
+   ],
+   "uses": 162
+  },
+  {
+   "index": 153,
+   "encoding": "99",
+   "function": "Object.GreaterEqual_IntInt",
+   "friendly": ">=",
+   "operator": true,
+   "preoperator": false,
+   "precedence": 24,
+   "returns": "bool",
+   "params": [
+    "int A",
+    "int B"
+   ],
+   "uses": 432
+  },
+  {
+   "index": 154,
+   "encoding": "9A",
+   "function": "Object.EqualEqual_IntInt",
+   "friendly": "==",
+   "operator": true,
+   "preoperator": false,
+   "precedence": 24,
+   "returns": "bool",
+   "params": [
+    "int A",
+    "int B"
+   ],
+   "uses": 2805
+  },
+  {
+   "index": 155,
+   "encoding": "9B",
+   "function": "Object.NotEqual_IntInt",
+   "friendly": "!=",
+   "operator": true,
+   "preoperator": false,
+   "precedence": 26,
+   "returns": "bool",
+   "params": [
+    "int A",
+    "int B"
+   ],
+   "uses": 1610
+  },
+  {
+   "index": 156,
+   "encoding": "9C",
+   "function": "Object.And_IntInt",
+   "friendly": "&",
+   "operator": true,
+   "preoperator": false,
+   "precedence": 28,
+   "returns": "int",
+   "params": [
+    "int A",
+    "int B"
+   ],
+   "uses": 17
+  },
+  {
+   "index": 157,
+   "encoding": "9D",
+   "function": "Object.Xor_IntInt",
+   "friendly": "^",
+   "operator": true,
+   "preoperator": false,
+   "precedence": 28,
+   "returns": "int",
+   "params": [
+    "int A",
+    "int B"
+   ],
+   "uses": 0
+  },
+  {
+   "index": 158,
+   "encoding": "9E",
+   "function": "Object.Or_IntInt",
+   "friendly": "|",
+   "operator": true,
+   "preoperator": false,
+   "precedence": 28,
+   "returns": "int",
+   "params": [
+    "int A",
+    "int B"
+   ],
+   "uses": 9
+  },
+  {
+   "index": 159,
+   "encoding": "9F",
+   "function": "Object.MultiplyEqual_IntFloat",
+   "friendly": "*=",
+   "operator": true,
+   "preoperator": false,
+   "precedence": 34,
+   "returns": "int",
+   "params": [
+    "out int A",
+    "float B"
+   ],
+   "uses": 10
+  },
+  {
+   "index": 160,
+   "encoding": "A0",
+   "function": "Object.DivideEqual_IntFloat",
+   "friendly": "/=",
+   "operator": true,
+   "preoperator": false,
+   "precedence": 34,
+   "returns": "int",
+   "params": [
+    "out int A",
+    "float B"
+   ],
+   "uses": 5
+  },
+  {
+   "index": 161,
+   "encoding": "A1",
+   "function": "Object.AddEqual_IntInt",
+   "friendly": "+=",
+   "operator": true,
+   "preoperator": false,
+   "precedence": 34,
+   "returns": "int",
+   "params": [
+    "out int A",
+    "int B"
+   ],
+   "uses": 131
+  },
+  {
+   "index": 162,
+   "encoding": "A2",
+   "function": "Object.SubtractEqual_IntInt",
+   "friendly": "-=",
+   "operator": true,
+   "preoperator": false,
+   "precedence": 34,
+   "returns": "int",
+   "params": [
+    "out int A",
+    "int B"
+   ],
+   "uses": 22
+  },
+  {
+   "index": 163,
+   "encoding": "A3",
+   "function": "Object.AddAdd_PreInt",
+   "friendly": "++",
+   "operator": true,
+   "preoperator": true,
+   "precedence": 0,
+   "returns": "int",
+   "params": [
+    "out int A"
+   ],
+   "uses": 500
+  },
+  {
+   "index": 164,
+   "encoding": "A4",
+   "function": "Object.SubtractSubtract_PreInt",
+   "friendly": "--",
+   "operator": true,
+   "preoperator": true,
+   "precedence": 0,
+   "returns": "int",
+   "params": [
+    "out int A"
+   ],
+   "uses": 112
+  },
+  {
+   "index": 165,
+   "encoding": "A5",
+   "function": "Object.AddAdd_Int",
+   "friendly": "++",
+   "operator": true,
+   "preoperator": false,
+   "precedence": 0,
+   "returns": "int",
+   "params": [
+    "out int A"
+   ],
+   "uses": 685
+  },
+  {
+   "index": 166,
+   "encoding": "A6",
+   "function": "Object.SubtractSubtract_Int",
+   "friendly": "--",
+   "operator": true,
+   "preoperator": false,
+   "precedence": 0,
+   "returns": "int",
+   "params": [
+    "out int A"
+   ],
+   "uses": 70
+  },
+  {
+   "index": 167,
+   "encoding": "A7",
+   "function": "Object.Rand",
+   "friendly": "Rand",
+   "operator": false,
+   "preoperator": false,
+   "precedence": 0,
+   "returns": "int",
+   "params": [
+    "int Max"
+   ],
+   "uses": 68
+  },
+  {
+   "index": 168,
+   "encoding": "A8",
+   "function": "Object.At_StrStr",
+   "friendly": "@",
+   "operator": true,
+   "preoperator": false,
+   "precedence": 40,
+   "returns": "string",
+   "params": [
+    "string A",
+    "string B"
+   ],
+   "uses": 2521
+  },
+  {
+   "index": 169,
+   "encoding": "A9",
+   "function": "Object.Subtract_PreFloat",
+   "friendly": "-",
+   "operator": true,
+   "preoperator": true,
+   "precedence": 0,
+   "returns": "float",
+   "params": [
+    "float A"
+   ],
+   "uses": 120
+  },
+  {
+   "index": 170,
+   "encoding": "AA",
+   "function": "Object.MultiplyMultiply_FloatFloat",
+   "friendly": "**",
+   "operator": true,
+   "preoperator": false,
+   "precedence": 12,
+   "returns": "float",
+   "params": [
+    "float Base",
+    "float Exp"
+   ],
+   "uses": 17
+  },
+  {
+   "index": 171,
+   "encoding": "AB",
+   "function": "Object.Multiply_FloatFloat",
+   "friendly": "*",
+   "operator": true,
+   "preoperator": false,
+   "precedence": 16,
+   "returns": "float",
+   "params": [
+    "float A",
+    "float B"
+   ],
+   "uses": 794
+  },
+  {
+   "index": 172,
+   "encoding": "AC",
+   "function": "Object.Divide_FloatFloat",
+   "friendly": "/",
+   "operator": true,
+   "preoperator": false,
+   "precedence": 16,
+   "returns": "float",
+   "params": [
+    "float A",
+    "float B"
+   ],
+   "uses": 310
+  },
+  {
+   "index": 173,
+   "encoding": "AD",
+   "function": "Object.Percent_FloatFloat",
+   "friendly": "%",
+   "operator": true,
+   "preoperator": false,
+   "precedence": 18,
+   "returns": "float",
+   "params": [
+    "float A",
+    "float B"
+   ],
+   "uses": 2
+  },
+  {
+   "index": 174,
+   "encoding": "AE",
+   "function": "Object.Add_FloatFloat",
+   "friendly": "+",
+   "operator": true,
+   "preoperator": false,
+   "precedence": 20,
+   "returns": "float",
+   "params": [
+    "float A",
+    "float B"
+   ],
+   "uses": 316
+  },
+  {
+   "index": 175,
+   "encoding": "AF",
+   "function": "Object.Subtract_FloatFloat",
+   "friendly": "-",
+   "operator": true,
+   "preoperator": false,
+   "precedence": 20,
+   "returns": "float",
+   "params": [
+    "float A",
+    "float B"
+   ],
+   "uses": 458
+  },
+  {
+   "index": 176,
+   "encoding": "B0",
+   "function": "Object.Less_FloatFloat",
+   "friendly": "<",
+   "operator": true,
+   "preoperator": false,
+   "precedence": 24,
+   "returns": "bool",
+   "params": [
+    "float A",
+    "float B"
+   ],
+   "uses": 340
+  },
+  {
+   "index": 177,
+   "encoding": "B1",
+   "function": "Object.Greater_FloatFloat",
+   "friendly": ">",
+   "operator": true,
+   "preoperator": false,
+   "precedence": 24,
+   "returns": "bool",
+   "params": [
+    "float A",
+    "float B"
+   ],
+   "uses": 556
+  },
+  {
+   "index": 178,
+   "encoding": "B2",
+   "function": "Object.LessEqual_FloatFloat",
+   "friendly": "<=",
+   "operator": true,
+   "preoperator": false,
+   "precedence": 24,
+   "returns": "bool",
+   "params": [
+    "float A",
+    "float B"
+   ],
+   "uses": 152
+  },
+  {
+   "index": 179,
+   "encoding": "B3",
+   "function": "Object.GreaterEqual_FloatFloat",
+   "friendly": ">=",
+   "operator": true,
+   "preoperator": false,
+   "precedence": 24,
+   "returns": "bool",
+   "params": [
+    "float A",
+    "float B"
+   ],
+   "uses": 144
+  },
+  {
+   "index": 180,
+   "encoding": "B4",
+   "function": "Object.EqualEqual_FloatFloat",
+   "friendly": "==",
+   "operator": true,
+   "preoperator": false,
+   "precedence": 24,
+   "returns": "bool",
+   "params": [
+    "float A",
+    "float B"
+   ],
+   "uses": 90
+  },
+  {
+   "index": 181,
+   "encoding": "B5",
+   "function": "Object.NotEqual_FloatFloat",
+   "friendly": "!=",
+   "operator": true,
+   "preoperator": false,
+   "precedence": 26,
+   "returns": "bool",
+   "params": [
+    "float A",
+    "float B"
+   ],
+   "uses": 91
+  },
+  {
+   "index": 182,
+   "encoding": "B6",
+   "function": "Object.MultiplyEqual_FloatFloat",
+   "friendly": "*=",
+   "operator": true,
+   "preoperator": false,
+   "precedence": 34,
+   "returns": "float",
+   "params": [
+    "out float A",
+    "float B"
+   ],
+   "uses": 89
+  },
+  {
+   "index": 183,
+   "encoding": "B7",
+   "function": "Object.DivideEqual_FloatFloat",
+   "friendly": "/=",
+   "operator": true,
+   "preoperator": false,
+   "precedence": 34,
+   "returns": "float",
+   "params": [
+    "out float A",
+    "float B"
+   ],
+   "uses": 15
+  },
+  {
+   "index": 184,
+   "encoding": "B8",
+   "function": "Object.AddEqual_FloatFloat",
+   "friendly": "+=",
+   "operator": true,
+   "preoperator": false,
+   "precedence": 34,
+   "returns": "float",
+   "params": [
+    "out float A",
+    "float B"
+   ],
+   "uses": 203
+  },
+  {
+   "index": 185,
+   "encoding": "B9",
+   "function": "Object.SubtractEqual_FloatFloat",
+   "friendly": "-=",
+   "operator": true,
+   "preoperator": false,
+   "precedence": 34,
+   "returns": "float",
+   "params": [
+    "out float A",
+    "float B"
+   ],
+   "uses": 55
+  },
+  {
+   "index": 186,
+   "encoding": "BA",
+   "function": "Object.Abs",
+   "friendly": "Abs",
+   "operator": false,
+   "preoperator": false,
+   "precedence": 0,
+   "returns": "float",
+   "params": [
+    "float A"
+   ],
+   "uses": 157
+  },
+  {
+   "index": 187,
+   "encoding": "BB",
+   "function": "Object.Sin",
+   "friendly": "Sin",
+   "operator": false,
+   "preoperator": false,
+   "precedence": 0,
+   "returns": "float",
+   "params": [
+    "float A"
+   ],
+   "uses": 5
+  },
+  {
+   "index": 188,
+   "encoding": "BC",
+   "function": "Object.Cos",
+   "friendly": "Cos",
+   "operator": false,
+   "preoperator": false,
+   "precedence": 0,
+   "returns": "float",
+   "params": [
+    "float A"
+   ],
+   "uses": 4
+  },
+  {
+   "index": 189,
+   "encoding": "BD",
+   "function": "Object.Tan",
+   "friendly": "Tan",
+   "operator": false,
+   "preoperator": false,
+   "precedence": 0,
+   "returns": "float",
+   "params": [
+    "float A"
+   ],
+   "uses": 4
+  },
+  {
+   "index": 190,
+   "encoding": "BE",
+   "function": "Object.Atan",
+   "friendly": "Atan",
+   "operator": false,
+   "preoperator": false,
+   "precedence": 0,
+   "returns": "float",
+   "params": [
+    "float A"
+   ],
+   "uses": 1
+  },
+  {
+   "index": 191,
+   "encoding": "BF",
+   "function": "Object.ComplementEqual_StrStr",
+   "friendly": "~=",
+   "operator": true,
+   "preoperator": false,
+   "precedence": 24,
+   "returns": "bool",
+   "params": [
+    "string A",
+    "string B"
+   ],
+   "uses": 131
+  },
+  {
+   "index": 192,
+   "encoding": "C0",
+   "function": "Object.NotEqual_StrStr",
+   "friendly": "!=",
+   "operator": true,
+   "preoperator": false,
+   "precedence": 26,
+   "returns": "bool",
+   "params": [
+    "string A",
+    "string B"
+   ],
+   "uses": 299
+  },
+  {
+   "index": 193,
+   "encoding": "C1",
+   "function": "Object.Sqrt",
+   "friendly": "Sqrt",
+   "operator": false,
+   "preoperator": false,
+   "precedence": 0,
+   "returns": "float",
+   "params": [
+    "float A"
+   ],
+   "uses": 11
+  },
+  {
+   "index": 194,
+   "encoding": "C2",
+   "function": "Object.Square",
+   "friendly": "Square",
+   "operator": false,
+   "preoperator": false,
+   "precedence": 0,
+   "returns": "float",
+   "params": [
+    "float A"
+   ],
+   "uses": 46
+  },
+  {
+   "index": 195,
+   "encoding": "C3",
+   "function": "Object.FRand",
+   "friendly": "FRand",
+   "operator": false,
+   "preoperator": false,
+   "precedence": 0,
+   "returns": "float",
+   "params": [],
+   "uses": 40
+  },
+  {
+   "index": 196,
+   "encoding": "C4",
+   "function": "Object.GreaterGreaterGreater_IntInt",
+   "friendly": ">>>",
+   "operator": true,
+   "preoperator": false,
+   "precedence": 22,
+   "returns": "int",
+   "params": [
+    "int A",
+    "int B"
+   ],
+   "uses": 0
+  },
+  {
+   "index": 197,
+   "encoding": "C5",
+   "function": "Object.IsA",
+   "friendly": "IsA",
+   "operator": false,
+   "preoperator": false,
+   "precedence": 0,
+   "returns": "bool",
+   "params": [
+    "name ClassName"
+   ],
+   "uses": 16
+  },
+  {
+   "index": 198,
+   "encoding": "C6",
+   "function": "Object.MultiplyEqual_ByteFloat",
+   "friendly": "*=",
+   "operator": true,
+   "preoperator": false,
+   "precedence": 34,
+   "returns": "byte",
+   "params": [
+    "out byte A",
+    "float B"
+   ],
+   "uses": 6
+  },
+  {
+   "index": 199,
+   "encoding": "C7",
+   "function": "Object.Round",
+   "friendly": "Round",
+   "operator": false,
+   "preoperator": false,
+   "precedence": 0,
+   "returns": "int",
+   "params": [
+    "float A"
+   ],
+   "uses": 26
+  },
+  {
+   "index": 201,
+   "encoding": "C9",
+   "function": "Object.Repl",
+   "friendly": "Repl",
+   "operator": false,
+   "preoperator": false,
+   "precedence": 0,
+   "returns": "string",
+   "params": [
+    "string Src",
+    "string Match",
+    "string With",
+    "optional bool bCaseSensitive"
+   ],
+   "uses": 242
+  },
+  {
+   "index": 202,
+   "encoding": "CA",
+   "function": "Object.Trim",
+   "friendly": "Trim",
+   "operator": false,
+   "preoperator": false,
+   "precedence": 0,
+   "returns": "string",
+   "params": [
+    "string Src"
+   ],
+   "uses": 16
+  },
+  {
+   "index": 203,
+   "encoding": "CB",
+   "function": "Object.NotEqual_RotatorRotator",
+   "friendly": "!=",
+   "operator": true,
+   "preoperator": false,
+   "precedence": 26,
+   "returns": "bool",
+   "params": [
+    "Rotator A",
+    "Rotator B"
+   ],
+   "uses": 7
+  },
+  {
+   "index": 204,
+   "encoding": "CC",
+   "function": "Object.EqualEqual_StrStr",
+   "friendly": "==",
+   "operator": true,
+   "preoperator": false,
+   "precedence": 24,
+   "returns": "bool",
+   "params": [
+    "string A",
+    "string B"
+   ],
+   "uses": 540
+  },
+  {
+   "index": 205,
+   "encoding": "CD",
+   "function": "Object.GotoState",
+   "friendly": "GotoState",
+   "operator": false,
+   "preoperator": false,
+   "precedence": 0,
+   "returns": "void",
+   "params": [
+    "optional name NewState",
+    "optional name Label",
+    "optional bool bForceEvents",
+    "optional bool bKeepStack"
+   ],
+   "uses": 136
+  },
+  {
+   "index": 206,
+   "encoding": "CE",
+   "function": "Object.NotEqual_ObjectObject",
+   "friendly": "!=",
+   "operator": true,
+   "preoperator": false,
+   "precedence": 26,
+   "returns": "bool",
+   "params": [
+    "Object A",
+    "Object B"
+   ],
+   "uses": 5454
+  },
+  {
+   "index": 207,
+   "encoding": "CF",
+   "function": "Object.EqualEqual_ObjectObject",
+   "friendly": "==",
+   "operator": true,
+   "preoperator": false,
+   "precedence": 24,
+   "returns": "bool",
+   "params": [
+    "Object A",
+    "Object B"
+   ],
+   "uses": 2157
+  },
+  {
+   "index": 208,
+   "encoding": "D0",
+   "function": "Object.Mid",
+   "friendly": "Mid",
+   "operator": false,
+   "preoperator": false,
+   "precedence": 0,
+   "returns": "string",
+   "params": [
+    "string S",
+    "int I",
+    "optional int J"
+   ],
+   "uses": 81
+  },
+  {
+   "index": 209,
+   "encoding": "D1",
+   "function": "Object.InStr",
+   "friendly": "InStr",
+   "operator": false,
+   "preoperator": false,
+   "precedence": 0,
+   "returns": "int",
+   "params": [
+    "string S",
+    "string T",
+    "optional bool bSearchFromRight",
+    "optional bool bIgnoreCase",
+    "optional int StartPos"
+   ],
+   "uses": 103
+  },
+  {
+   "index": 210,
+   "encoding": "D2",
+   "function": "Object.ComplementEqual_FloatFloat",
+   "friendly": "~=",
+   "operator": true,
+   "preoperator": false,
+   "precedence": 24,
+   "returns": "bool",
+   "params": [
+    "float A",
+    "float B"
+   ],
+   "uses": 0
+  },
+  {
+   "index": 211,
+   "encoding": "D3",
+   "function": "Object.Subtract_PreVector",
+   "friendly": "-",
+   "operator": true,
+   "preoperator": true,
+   "precedence": 0,
+   "returns": "Vector",
+   "params": [
+    "Vector A"
+   ],
+   "uses": 47
+  },
+  {
+   "index": 212,
+   "encoding": "D4",
+   "function": "Object.Multiply_VectorFloat",
+   "friendly": "*",
+   "operator": true,
+   "preoperator": false,
+   "precedence": 16,
+   "returns": "Vector",
+   "params": [
+    "Vector A",
+    "float B"
+   ],
+   "uses": 333
+  },
+  {
+   "index": 213,
+   "encoding": "D5",
+   "function": "Object.Multiply_FloatVector",
+   "friendly": "*",
+   "operator": true,
+   "preoperator": false,
+   "precedence": 16,
+   "returns": "Vector",
+   "params": [
+    "float A",
+    "Vector B"
+   ],
+   "uses": 40
+  },
+  {
+   "index": 214,
+   "encoding": "D6",
+   "function": "Object.Divide_VectorFloat",
+   "friendly": "/",
+   "operator": true,
+   "preoperator": false,
+   "precedence": 16,
+   "returns": "Vector",
+   "params": [
+    "Vector A",
+    "float B"
+   ],
+   "uses": 26
+  },
+  {
+   "index": 215,
+   "encoding": "D7",
+   "function": "Object.Add_VectorVector",
+   "friendly": "+",
+   "operator": true,
+   "preoperator": false,
+   "precedence": 20,
+   "returns": "Vector",
+   "params": [
+    "Vector A",
+    "Vector B"
+   ],
+   "uses": 298
+  },
+  {
+   "index": 216,
+   "encoding": "D8",
+   "function": "Object.Subtract_VectorVector",
+   "friendly": "-",
+   "operator": true,
+   "preoperator": false,
+   "precedence": 20,
+   "returns": "Vector",
+   "params": [
+    "Vector A",
+    "Vector B"
+   ],
+   "uses": 476
+  },
+  {
+   "index": 217,
+   "encoding": "D9",
+   "function": "Object.EqualEqual_VectorVector",
+   "friendly": "==",
+   "operator": true,
+   "preoperator": false,
+   "precedence": 24,
+   "returns": "bool",
+   "params": [
+    "Vector A",
+    "Vector B"
+   ],
+   "uses": 13
+  },
+  {
+   "index": 218,
+   "encoding": "DA",
+   "function": "Object.NotEqual_VectorVector",
+   "friendly": "!=",
+   "operator": true,
+   "preoperator": false,
+   "precedence": 26,
+   "returns": "bool",
+   "params": [
+    "Vector A",
+    "Vector B"
+   ],
+   "uses": 16
+  },
+  {
+   "index": 219,
+   "encoding": "DB",
+   "function": "Object.Dot_VectorVector",
+   "friendly": "Dot",
+   "operator": true,
+   "preoperator": false,
+   "precedence": 16,
+   "returns": "float",
+   "params": [
+    "Vector A",
+    "Vector B"
+   ],
+   "uses": 156
+  },
+  {
+   "index": 220,
+   "encoding": "DC",
+   "function": "Object.Cross_VectorVector",
+   "friendly": "Cross",
+   "operator": true,
+   "preoperator": false,
+   "precedence": 16,
+   "returns": "Vector",
+   "params": [
+    "Vector A",
+    "Vector B"
+   ],
+   "uses": 13
+  },
+  {
+   "index": 221,
+   "encoding": "DD",
+   "function": "Object.MultiplyEqual_VectorFloat",
+   "friendly": "*=",
+   "operator": true,
+   "preoperator": false,
+   "precedence": 34,
+   "returns": "Vector",
+   "params": [
+    "out Vector A",
+    "float B"
+   ],
+   "uses": 2
+  },
+  {
+   "index": 222,
+   "encoding": "DE",
+   "function": "Object.DivideEqual_VectorFloat",
+   "friendly": "/=",
+   "operator": true,
+   "preoperator": false,
+   "precedence": 34,
+   "returns": "Vector",
+   "params": [
+    "out Vector A",
+    "float B"
+   ],
+   "uses": 6
+  },
+  {
+   "index": 223,
+   "encoding": "DF",
+   "function": "Object.AddEqual_VectorVector",
+   "friendly": "+=",
+   "operator": true,
+   "preoperator": false,
+   "precedence": 34,
+   "returns": "Vector",
+   "params": [
+    "out Vector A",
+    "Vector B"
+   ],
+   "uses": 54
+  },
+  {
+   "index": 224,
+   "encoding": "E0",
+   "function": "Object.SubtractEqual_VectorVector",
+   "friendly": "-=",
+   "operator": true,
+   "preoperator": false,
+   "precedence": 34,
+   "returns": "Vector",
+   "params": [
+    "out Vector A",
+    "Vector B"
+   ],
+   "uses": 11
+  },
+  {
+   "index": 225,
+   "encoding": "E1",
+   "function": "Object.VSize",
+   "friendly": "VSize",
+   "operator": false,
+   "preoperator": false,
+   "precedence": 0,
+   "returns": "float",
+   "params": [
+    "Vector A"
+   ],
+   "uses": 167
+  },
+  {
+   "index": 226,
+   "encoding": "E2",
+   "function": "Object.Normal",
+   "friendly": "Normal",
+   "operator": false,
+   "preoperator": false,
+   "precedence": 0,
+   "returns": "Vector",
+   "params": [
+    "Vector A"
+   ],
+   "uses": 156
+  },
+  {
+   "index": 227,
+   "encoding": "E3",
+   "function": "Object.Normal2D",
+   "friendly": "Normal2D",
+   "operator": false,
+   "preoperator": false,
+   "precedence": 0,
+   "returns": "Vector",
+   "params": [
+    "Vector A"
+   ],
+   "uses": 44
+  },
+  {
+   "index": 228,
+   "encoding": "E4",
+   "function": "Object.VSizeSq",
+   "friendly": "VSizeSq",
+   "operator": false,
+   "preoperator": false,
+   "precedence": 0,
+   "returns": "float",
+   "params": [
+    "Vector A"
+   ],
+   "uses": 67
+  },
+  {
+   "index": 229,
+   "encoding": "E5",
+   "function": "Object.GetAxes",
+   "friendly": "GetAxes",
+   "operator": false,
+   "preoperator": false,
+   "precedence": 0,
+   "returns": "void",
+   "params": [
+    "Rotator A",
+    "out Vector X",
+    "out Vector Y",
+    "out Vector Z"
+   ],
+   "uses": 18
+  },
+  {
+   "index": 230,
+   "encoding": "E6",
+   "function": "Object.GetUnAxes",
+   "friendly": "GetUnAxes",
+   "operator": false,
+   "preoperator": false,
+   "precedence": 0,
+   "returns": "void",
+   "params": [
+    "Rotator A",
+    "out Vector X",
+    "out Vector Y",
+    "out Vector Z"
+   ],
+   "uses": 0
+  },
+  {
+   "index": 231,
+   "encoding": "E7",
+   "function": "Object.LogInternal",
+   "friendly": "LogInternal",
+   "operator": false,
+   "preoperator": false,
+   "precedence": 0,
+   "returns": "void",
+   "params": [
+    "string S",
+    "optional name Tag",
+    "optional bool bFileOnly"
+   ],
+   "uses": 1752
+  },
+  {
+   "index": 232,
+   "encoding": "E8",
+   "function": "Object.WarnInternal",
+   "friendly": "WarnInternal",
+   "operator": false,
+   "preoperator": false,
+   "precedence": 0,
+   "returns": "void",
+   "params": [
+    "string S"
+   ],
+   "uses": 393
+  },
+  {
+   "index": 233,
+   "encoding": "E9",
+   "function": "Object.VSize2D",
+   "friendly": "VSize2D",
+   "operator": false,
+   "preoperator": false,
+   "precedence": 0,
+   "returns": "float",
+   "params": [
+    "Vector A"
+   ],
+   "uses": 42
+  },
+  {
+   "index": 234,
+   "encoding": "EA",
+   "function": "Object.Right",
+   "friendly": "Right",
+   "operator": false,
+   "preoperator": false,
+   "precedence": 0,
+   "returns": "string",
+   "params": [
+    "string S",
+    "int I"
+   ],
+   "uses": 20
+  },
+  {
+   "index": 235,
+   "encoding": "EB",
+   "function": "Object.Caps",
+   "friendly": "Caps",
+   "operator": false,
+   "preoperator": false,
+   "precedence": 0,
+   "returns": "string",
+   "params": [
+    "string S"
+   ],
+   "uses": 21
+  },
+  {
+   "index": 236,
+   "encoding": "EC",
+   "function": "Object.Chr",
+   "friendly": "Chr",
+   "operator": false,
+   "preoperator": false,
+   "precedence": 0,
+   "returns": "string",
+   "params": [
+    "int I"
+   ],
+   "uses": 22
+  },
+  {
+   "index": 237,
+   "encoding": "ED",
+   "function": "Object.Asc",
+   "friendly": "Asc",
+   "operator": false,
+   "preoperator": false,
+   "precedence": 0,
+   "returns": "int",
+   "params": [
+    "string S"
+   ],
+   "uses": 1
+  },
+  {
+   "index": 238,
+   "encoding": "EE",
+   "function": "Object.Locs",
+   "friendly": "Locs",
+   "operator": false,
+   "preoperator": false,
+   "precedence": 0,
+   "returns": "string",
+   "params": [
+    "string S"
+   ],
+   "uses": 7
+  },
+  {
+   "index": 239,
+   "encoding": "EF",
+   "function": "Object.Len",
+   "friendly": "Len",
+   "operator": false,
+   "preoperator": false,
+   "precedence": 0,
+   "returns": "int",
+   "params": [
+    "string S"
+   ],
+   "uses": 222
+  },
+  {
+   "index": 240,
+   "encoding": "F0",
+   "function": "Object.Greater_StrStr",
+   "friendly": ">",
+   "operator": true,
+   "preoperator": false,
+   "precedence": 24,
+   "returns": "bool",
+   "params": [
+    "string A",
+    "string B"
+   ],
+   "uses": 4
+  },
+  {
+   "index": 241,
+   "encoding": "F1",
+   "function": "Object.Less_StrStr",
+   "friendly": "<",
+   "operator": true,
+   "preoperator": false,
+   "precedence": 24,
+   "returns": "bool",
+   "params": [
+    "string A",
+    "string B"
+   ],
+   "uses": 7
+  },
+  {
+   "index": 242,
+   "encoding": "F2",
+   "function": "Object.EqualEqual_BoolBool",
+   "friendly": "==",
+   "operator": true,
+   "preoperator": false,
+   "precedence": 24,
+   "returns": "bool",
+   "params": [
+    "bool A",
+    "bool B"
+   ],
+   "uses": 1568
+  },
+  {
+   "index": 243,
+   "encoding": "F3",
+   "function": "Object.NotEqual_BoolBool",
+   "friendly": "!=",
+   "operator": true,
+   "preoperator": false,
+   "precedence": 26,
+   "returns": "bool",
+   "params": [
+    "bool A",
+    "bool B"
+   ],
+   "uses": 91
+  },
+  {
+   "index": 244,
+   "encoding": "F4",
+   "function": "Object.FMin",
+   "friendly": "FMin",
+   "operator": false,
+   "preoperator": false,
+   "precedence": 0,
+   "returns": "float",
+   "params": [
+    "float A",
+    "float B"
+   ],
+   "uses": 100
+  },
+  {
+   "index": 245,
+   "encoding": "F5",
+   "function": "Object.FMax",
+   "friendly": "FMax",
+   "operator": false,
+   "preoperator": false,
+   "precedence": 0,
+   "returns": "float",
+   "params": [
+    "float A",
+    "float B"
+   ],
+   "uses": 101
+  },
+  {
+   "index": 246,
+   "encoding": "F6",
+   "function": "Object.FClamp",
+   "friendly": "FClamp",
+   "operator": false,
+   "preoperator": false,
+   "precedence": 0,
+   "returns": "float",
+   "params": [
+    "float V",
+    "float A",
+    "float B"
+   ],
+   "uses": 101
+  },
+  {
+   "index": 247,
+   "encoding": "F7",
+   "function": "Object.Lerp",
+   "friendly": "Lerp",
+   "operator": false,
+   "preoperator": false,
+   "precedence": 0,
+   "returns": "float",
+   "params": [
+    "float A",
+    "float B",
+    "float Alpha"
+   ],
+   "uses": 88
+  },
+  {
+   "index": 248,
+   "encoding": "F8",
+   "function": "Object.Concat_StrStr",
+   "friendly": "$",
+   "operator": true,
+   "preoperator": false,
+   "precedence": 40,
+   "returns": "string",
+   "params": [
+    "string A",
+    "string B"
+   ],
+   "uses": 5131
+  },
+  {
+   "index": 249,
+   "encoding": "F9",
+   "function": "Object.Min",
+   "friendly": "Min",
+   "operator": false,
+   "preoperator": false,
+   "precedence": 0,
+   "returns": "int",
+   "params": [
+    "int A",
+    "int B"
+   ],
+   "uses": 63
+  },
+  {
+   "index": 250,
+   "encoding": "FA",
+   "function": "Object.Max",
+   "friendly": "Max",
+   "operator": false,
+   "preoperator": false,
+   "precedence": 0,
+   "returns": "int",
+   "params": [
+    "int A",
+    "int B"
+   ],
+   "uses": 98
+  },
+  {
+   "index": 251,
+   "encoding": "FB",
+   "function": "Object.Clamp",
+   "friendly": "Clamp",
+   "operator": false,
+   "preoperator": false,
+   "precedence": 0,
+   "returns": "int",
+   "params": [
+    "int V",
+    "int A",
+    "int B"
+   ],
+   "uses": 48
+  },
+  {
+   "index": 252,
+   "encoding": "FC",
+   "function": "Object.VRand",
+   "friendly": "VRand",
+   "operator": false,
+   "preoperator": false,
+   "precedence": 0,
+   "returns": "Vector",
+   "params": [],
+   "uses": 3
+  },
+  {
+   "index": 253,
+   "encoding": "FD",
+   "function": "Object.Percent_IntInt",
+   "friendly": "%",
+   "operator": true,
+   "preoperator": false,
+   "precedence": 18,
+   "returns": "int",
+   "params": [
+    "int A",
+    "int B"
+   ],
+   "uses": 56
+  },
+  {
+   "index": 254,
+   "encoding": "FE",
+   "function": "Object.EqualEqual_NameName",
+   "friendly": "==",
+   "operator": true,
+   "preoperator": false,
+   "precedence": 24,
+   "returns": "bool",
+   "params": [
+    "name A",
+    "name B"
+   ],
+   "uses": 659
+  },
+  {
+   "index": 255,
+   "encoding": "FF",
+   "function": "Object.NotEqual_NameName",
+   "friendly": "!=",
+   "operator": true,
+   "preoperator": false,
+   "precedence": 26,
+   "returns": "bool",
+   "params": [
+    "name A",
+    "name B"
+   ],
+   "uses": 145
+  },
+  {
+   "index": 256,
+   "encoding": "71 00",
+   "function": "Actor.Sleep",
+   "friendly": "Sleep",
+   "operator": false,
+   "preoperator": false,
+   "precedence": 0,
+   "returns": "void",
+   "params": [
+    "float Seconds"
+   ],
+   "uses": 17
+  },
+  {
+   "index": 258,
+   "encoding": "71 02",
+   "function": "Object.ClassIsChildOf",
+   "friendly": "ClassIsChildOf",
+   "operator": false,
+   "preoperator": false,
+   "precedence": 0,
+   "returns": "bool",
+   "params": [
+    "class<Object> TestClass",
+    "class<Object> ParentClass"
+   ],
+   "uses": 17
+  },
+  {
+   "index": 261,
+   "encoding": "71 05",
+   "function": "Actor.FinishAnim",
+   "friendly": "FinishAnim",
+   "operator": false,
+   "preoperator": false,
+   "precedence": 0,
+   "returns": "void",
+   "params": [
+    "AnimNodeSequence SeqNode",
+    "optional bool bFinishOnBlendOut"
+   ],
+   "uses": 0
+  },
+  {
+   "index": 262,
+   "encoding": "71 06",
+   "function": "Actor.SetCollision",
+   "friendly": "SetCollision",
+   "operator": false,
+   "preoperator": false,
+   "precedence": 0,
+   "returns": "void",
+   "params": [
+    "optional bool bNewColActors",
+    "optional bool bNewBlockActors",
+    "optional bool bNewIgnoreEncroachers"
+   ],
+   "uses": 34
+  },
+  {
+   "index": 266,
+   "encoding": "71 0A",
+   "function": "Actor.Move",
+   "friendly": "Move",
+   "operator": false,
+   "preoperator": false,
+   "precedence": 0,
+   "returns": "bool",
+   "params": [
+    "Vector delta"
+   ],
+   "uses": 0
+  },
+  {
+   "index": 267,
+   "encoding": "71 0B",
+   "function": "Actor.SetLocation",
+   "friendly": "SetLocation",
+   "operator": false,
+   "preoperator": false,
+   "precedence": 0,
+   "returns": "bool",
+   "params": [
+    "Vector NewLocation"
+   ],
+   "uses": 67
+  },
+  {
+   "index": 270,
+   "encoding": "71 0E",
+   "function": "Object.Add_QuatQuat",
+   "friendly": "+",
+   "operator": true,
+   "preoperator": false,
+   "precedence": 16,
+   "returns": "Quat",
+   "params": [
+    "Quat A",
+    "Quat B"
+   ],
+   "uses": 0
+  },
+  {
+   "index": 271,
+   "encoding": "71 0F",
+   "function": "Object.Subtract_QuatQuat",
+   "friendly": "-",
+   "operator": true,
+   "preoperator": false,
+   "precedence": 16,
+   "returns": "Quat",
+   "params": [
+    "Quat A",
+    "Quat B"
+   ],
+   "uses": 0
+  },
+  {
+   "index": 272,
+   "encoding": "71 10",
+   "function": "Actor.SetOwner",
+   "friendly": "SetOwner",
+   "operator": false,
+   "preoperator": false,
+   "precedence": 0,
+   "returns": "void",
+   "params": [
+    "Actor NewOwner"
+   ],
+   "uses": 18
+  },
+  {
+   "index": 275,
+   "encoding": "71 13",
+   "function": "Object.LessLess_VectorRotator",
+   "friendly": "<<",
+   "operator": true,
+   "preoperator": false,
+   "precedence": 22,
+   "returns": "Vector",
+   "params": [
+    "Vector A",
+    "Rotator B"
+   ],
+   "uses": 39
+  },
+  {
+   "index": 276,
+   "encoding": "71 14",
+   "function": "Object.GreaterGreater_VectorRotator",
+   "friendly": ">>",
+   "operator": true,
+   "preoperator": false,
+   "precedence": 22,
+   "returns": "Vector",
+   "params": [
+    "Vector A",
+    "Rotator B"
+   ],
+   "uses": 130
+  },
+  {
+   "index": 277,
+   "encoding": "71 15",
+   "function": "Actor.Trace",
+   "friendly": "Trace",
+   "operator": false,
+   "preoperator": false,
+   "precedence": 0,
+   "returns": "Actor",
+   "params": [
+    "out Vector HitLocation",
+    "out Vector HitNormal",
+    "Vector TraceEnd",
+    "optional Vector TraceStart",
+    "optional bool bTraceActors",
+    "optional Vector Extent",
+    "optional out TraceHitInfo HitInfo",
+    "optional int ExtraTraceFlags"
+   ],
+   "uses": 28
+  },
+  {
+   "index": 279,
+   "encoding": "71 17",
+   "function": "Actor.Destroy",
+   "friendly": "Destroy",
+   "operator": false,
+   "preoperator": false,
+   "precedence": 0,
+   "returns": "bool",
+   "params": [],
+   "uses": 147
+  },
+  {
+   "index": 280,
+   "encoding": "71 18",
+   "function": "Actor.SetTimer",
+   "friendly": "SetTimer",
+   "operator": false,
+   "preoperator": false,
+   "precedence": 0,
+   "returns": "void",
+   "params": [
+    "float InRate",
+    "optional bool inbLoop",
+    "optional name inTimerFunc",
+    "optional Object inObj"
+   ],
+   "uses": 127
+  },
+  {
+   "index": 281,
+   "encoding": "71 19",
+   "function": "Object.IsInState",
+   "friendly": "IsInState",
+   "operator": false,
+   "preoperator": false,
+   "precedence": 0,
+   "returns": "bool",
+   "params": [
+    "name TestState",
+    "optional bool bTestStateStack"
+   ],
+   "uses": 17
+  },
+  {
+   "index": 282,
+   "encoding": "71 1A",
+   "function": "Actor.SetStateTimer",
+   "friendly": "SetStateTimer",
+   "operator": false,
+   "preoperator": false,
+   "precedence": 0,
+   "returns": "void",
+   "params": [
+    "float InRate",
+    "optional bool inbLoop",
+    "optional name inTimerFunc"
+   ],
+   "uses": 31
+  },
+  {
+   "index": 283,
+   "encoding": "71 1B",
+   "function": "Actor.SetCollisionSize",
+   "friendly": "SetCollisionSize",
+   "operator": false,
+   "preoperator": false,
+   "precedence": 0,
+   "returns": "void",
+   "params": [
+    "float NewRadius",
+    "float NewHeight"
+   ],
+   "uses": 0
+  },
+  {
+   "index": 284,
+   "encoding": "71 1C",
+   "function": "Object.GetStateName",
+   "friendly": "GetStateName",
+   "operator": false,
+   "preoperator": false,
+   "precedence": 0,
+   "returns": "name",
+   "params": [],
+   "uses": 366
+  },
+  {
+   "index": 287,
+   "encoding": "71 1F",
+   "function": "Object.Multiply_RotatorFloat",
+   "friendly": "*",
+   "operator": true,
+   "preoperator": false,
+   "precedence": 16,
+   "returns": "Rotator",
+   "params": [
+    "Rotator A",
+    "float B"
+   ],
+   "uses": 14
+  },
+  {
+   "index": 288,
+   "encoding": "71 20",
+   "function": "Object.Multiply_FloatRotator",
+   "friendly": "*",
+   "operator": true,
+   "preoperator": false,
+   "precedence": 16,
+   "returns": "Rotator",
+   "params": [
+    "float A",
+    "Rotator B"
+   ],
+   "uses": 0
+  },
+  {
+   "index": 289,
+   "encoding": "71 21",
+   "function": "Object.Divide_RotatorFloat",
+   "friendly": "/",
+   "operator": true,
+   "preoperator": false,
+   "precedence": 16,
+   "returns": "Rotator",
+   "params": [
+    "Rotator A",
+    "float B"
+   ],
+   "uses": 1
+  },
+  {
+   "index": 290,
+   "encoding": "71 22",
+   "function": "Object.MultiplyEqual_RotatorFloat",
+   "friendly": "*=",
+   "operator": true,
+   "preoperator": false,
+   "precedence": 34,
+   "returns": "Rotator",
+   "params": [
+    "out Rotator A",
+    "float B"
+   ],
+   "uses": 1
+  },
+  {
+   "index": 291,
+   "encoding": "71 23",
+   "function": "Object.DivideEqual_RotatorFloat",
+   "friendly": "/=",
+   "operator": true,
+   "preoperator": false,
+   "precedence": 34,
+   "returns": "Rotator",
+   "params": [
+    "out Rotator A",
+    "float B"
+   ],
+   "uses": 0
+  },
+  {
+   "index": 296,
+   "encoding": "71 28",
+   "function": "Object.Multiply_VectorVector",
+   "friendly": "*",
+   "operator": true,
+   "preoperator": false,
+   "precedence": 16,
+   "returns": "Vector",
+   "params": [
+    "Vector A",
+    "Vector B"
+   ],
+   "uses": 7
+  },
+  {
+   "index": 297,
+   "encoding": "71 29",
+   "function": "Object.MultiplyEqual_VectorVector",
+   "friendly": "*=",
+   "operator": true,
+   "preoperator": false,
+   "precedence": 34,
+   "returns": "Vector",
+   "params": [
+    "out Vector A",
+    "Vector B"
+   ],
+   "uses": 0
+  },
+  {
+   "index": 298,
+   "encoding": "71 2A",
+   "function": "Actor.SetBase",
+   "friendly": "SetBase",
+   "operator": false,
+   "preoperator": false,
+   "precedence": 0,
+   "returns": "void",
+   "params": [
+    "Actor NewBase",
+    "optional Vector NewFloor",
+    "optional SkeletalMeshComponent SkelComp",
+    "optional name AttachName"
+   ],
+   "uses": 13
+  },
+  {
+   "index": 299,
+   "encoding": "71 2B",
+   "function": "Actor.SetRotation",
+   "friendly": "SetRotation",
+   "operator": false,
+   "preoperator": false,
+   "precedence": 0,
+   "returns": "bool",
+   "params": [
+    "Rotator NewRotation"
+   ],
+   "uses": 74
+  },
+  {
+   "index": 300,
+   "encoding": "71 2C",
+   "function": "Object.MirrorVectorByNormal",
+   "friendly": "MirrorVectorByNormal",
+   "operator": false,
+   "preoperator": false,
+   "precedence": 0,
+   "returns": "Vector",
+   "params": [
+    "Vector InVect",
+    "Vector InNormal"
+   ],
+   "uses": 1
+  },
+  {
+   "index": 304,
+   "encoding": "71 30",
+   "function": "Actor.AllActors",
+   "friendly": "AllActors",
+   "operator": false,
+   "preoperator": false,
+   "precedence": 0,
+   "returns": "void",
+   "params": [
+    "class<Actor> BaseClass",
+    "out Actor Actor",
+    "optional class<Interface> InterfaceClass"
+   ],
+   "uses": 26
+  },
+  {
+   "index": 305,
+   "encoding": "71 31",
+   "function": "Actor.ChildActors",
+   "friendly": "ChildActors",
+   "operator": false,
+   "preoperator": false,
+   "precedence": 0,
+   "returns": "void",
+   "params": [
+    "class<Actor> BaseClass",
+    "out Actor Actor"
+   ],
+   "uses": 3
+  },
+  {
+   "index": 306,
+   "encoding": "71 32",
+   "function": "Actor.BasedActors",
+   "friendly": "BasedActors",
+   "operator": false,
+   "preoperator": false,
+   "precedence": 0,
+   "returns": "void",
+   "params": [
+    "class<Actor> BaseClass",
+    "out Actor Actor"
+   ],
+   "uses": 2
+  },
+  {
+   "index": 307,
+   "encoding": "71 33",
+   "function": "Actor.TouchingActors",
+   "friendly": "TouchingActors",
+   "operator": false,
+   "preoperator": false,
+   "precedence": 0,
+   "returns": "void",
+   "params": [
+    "class<Actor> BaseClass",
+    "out Actor Actor"
+   ],
+   "uses": 7
+  },
+  {
+   "index": 309,
+   "encoding": "71 35",
+   "function": "Actor.TraceActors",
+   "friendly": "TraceActors",
+   "operator": false,
+   "preoperator": false,
+   "precedence": 0,
+   "returns": "void",
+   "params": [
+    "class<Actor> BaseClass",
+    "out Actor Actor",
+    "out Vector HitLoc",
+    "out Vector HitNorm",
+    "Vector End",
+    "optional Vector Start",
+    "optional Vector Extent",
+    "optional out TraceHitInfo HitInfo",
+    "optional int ExtraTraceFlags"
+   ],
+   "uses": 2
+  },
+  {
+   "index": 311,
+   "encoding": "71 37",
+   "function": "Actor.VisibleActors",
+   "friendly": "VisibleActors",
+   "operator": false,
+   "preoperator": false,
+   "precedence": 0,
+   "returns": "void",
+   "params": [
+    "class<Actor> BaseClass",
+    "out Actor Actor",
+    "optional float Radius",
+    "optional Vector Loc"
+   ],
+   "uses": 0
+  },
+  {
+   "index": 312,
+   "encoding": "71 38",
+   "function": "Actor.VisibleCollidingActors",
+   "friendly": "VisibleCollidingActors",
+   "operator": false,
+   "preoperator": false,
+   "precedence": 0,
+   "returns": "void",
+   "params": [
+    "class<Actor> BaseClass",
+    "out Actor Actor",
+    "float Radius",
+    "optional Vector Loc",
+    "optional bool bIgnoreHidden",
+    "optional Vector Extent",
+    "optional bool bTraceActors",
+    "optional class<Interface> InterfaceClass",
+    "optional out TraceHitInfo HitInfo"
+   ],
+   "uses": 2
+  },
+  {
+   "index": 313,
+   "encoding": "71 39",
+   "function": "Actor.DynamicActors",
+   "friendly": "DynamicActors",
+   "operator": false,
+   "preoperator": false,
+   "precedence": 0,
+   "returns": "void",
+   "params": [
+    "class<Actor> BaseClass",
+    "out Actor Actor",
+    "optional class<Interface> InterfaceClass"
+   ],
+   "uses": 30
+  },
+  {
+   "index": 316,
+   "encoding": "71 3C",
+   "function": "Object.Add_RotatorRotator",
+   "friendly": "+",
+   "operator": true,
+   "preoperator": false,
+   "precedence": 20,
+   "returns": "Rotator",
+   "params": [
+    "Rotator A",
+    "Rotator B"
+   ],
+   "uses": 32
+  },
+  {
+   "index": 317,
+   "encoding": "71 3D",
+   "function": "Object.Subtract_RotatorRotator",
+   "friendly": "-",
+   "operator": true,
+   "preoperator": false,
+   "precedence": 20,
+   "returns": "Rotator",
+   "params": [
+    "Rotator A",
+    "Rotator B"
+   ],
+   "uses": 15
+  },
+  {
+   "index": 318,
+   "encoding": "71 3E",
+   "function": "Object.AddEqual_RotatorRotator",
+   "friendly": "+=",
+   "operator": true,
+   "preoperator": false,
+   "precedence": 34,
+   "returns": "Rotator",
+   "params": [
+    "out Rotator A",
+    "Rotator B"
+   ],
+   "uses": 19
+  },
+  {
+   "index": 319,
+   "encoding": "71 3F",
+   "function": "Object.SubtractEqual_RotatorRotator",
+   "friendly": "-=",
+   "operator": true,
+   "preoperator": false,
+   "precedence": 34,
+   "returns": "Rotator",
+   "params": [
+    "out Rotator A",
+    "Rotator B"
+   ],
+   "uses": 1
+  },
+  {
+   "index": 320,
+   "encoding": "71 40",
+   "function": "Object.RotRand",
+   "friendly": "RotRand",
+   "operator": false,
+   "preoperator": false,
+   "precedence": 0,
+   "returns": "Rotator",
+   "params": [
+    "optional bool bRoll"
+   ],
+   "uses": 2
+  },
+  {
+   "index": 321,
+   "encoding": "71 41",
+   "function": "Actor.CollidingActors",
+   "friendly": "CollidingActors",
+   "operator": false,
+   "preoperator": false,
+   "precedence": 0,
+   "returns": "void",
+   "params": [
+    "class<Actor> BaseClass",
+    "out Actor Actor",
+    "float Radius",
+    "optional Vector Loc",
+    "optional bool bUseOverlapCheck",
+    "optional class<Interface> InterfaceClass",
+    "optional out TraceHitInfo HitInfo"
+   ],
+   "uses": 3
+  },
+  {
+   "index": 322,
+   "encoding": "71 42",
+   "function": "Object.ConcatEqual_StrStr",
+   "friendly": "$=",
+   "operator": true,
+   "preoperator": false,
+   "precedence": 44,
+   "returns": "string",
+   "params": [
+    "out string A",
+    "string B"
+   ],
+   "uses": 149
+  },
+  {
+   "index": 323,
+   "encoding": "71 43",
+   "function": "Object.AtEqual_StrStr",
+   "friendly": "@=",
+   "operator": true,
+   "preoperator": false,
+   "precedence": 44,
+   "returns": "string",
+   "params": [
+    "out string A",
+    "string B"
+   ],
+   "uses": 8
+  },
+  {
+   "index": 324,
+   "encoding": "71 44",
+   "function": "Object.SubtractEqual_StrStr",
+   "friendly": "-=",
+   "operator": true,
+   "preoperator": false,
+   "precedence": 45,
+   "returns": "string",
+   "params": [
+    "out string A",
+    "string B"
+   ],
+   "uses": 2
+  },
+  {
+   "index": 325,
+   "encoding": "71 45",
+   "function": "Object.RLerp",
+   "friendly": "RLerp",
+   "operator": false,
+   "preoperator": false,
+   "precedence": 0,
+   "returns": "Rotator",
+   "params": [
+    "Rotator A",
+    "Rotator B",
+    "float Alpha",
+    "optional bool bShortestPath"
+   ],
+   "uses": 22
+  },
+  {
+   "index": 326,
+   "encoding": "71 46",
+   "function": "Object.LessEqual_StrStr",
+   "friendly": "<=",
+   "operator": true,
+   "preoperator": false,
+   "precedence": 24,
+   "returns": "bool",
+   "params": [
+    "string A",
+    "string B"
+   ],
+   "uses": 5
+  },
+  {
+   "index": 327,
+   "encoding": "71 47",
+   "function": "Object.GreaterEqual_StrStr",
+   "friendly": ">=",
+   "operator": true,
+   "preoperator": false,
+   "precedence": 24,
+   "returns": "bool",
+   "params": [
+    "string A",
+    "string B"
+   ],
+   "uses": 5
+  },
+  {
+   "index": 328,
+   "encoding": "71 48",
+   "function": "Object.Exp",
+   "friendly": "Exp",
+   "operator": false,
+   "preoperator": false,
+   "precedence": 0,
+   "returns": "float",
+   "params": [
+    "float A"
+   ],
+   "uses": 0
+  },
+  {
+   "index": 329,
+   "encoding": "71 49",
+   "function": "Object.Loge",
+   "friendly": "Loge",
+   "operator": false,
+   "preoperator": false,
+   "precedence": 0,
+   "returns": "float",
+   "params": [
+    "float A"
+   ],
+   "uses": 0
+  },
+  {
+   "index": 330,
+   "encoding": "71 4A",
+   "function": "Object.Normalize",
+   "friendly": "Normalize",
+   "operator": false,
+   "preoperator": false,
+   "precedence": 0,
+   "returns": "Rotator",
+   "params": [
+    "Rotator Rot"
+   ],
+   "uses": 21
+  },
+  {
+   "index": 332,
+   "encoding": "71 4C",
+   "function": "Object.Enable",
+   "friendly": "Enable",
+   "operator": false,
+   "preoperator": false,
+   "precedence": 0,
+   "returns": "void",
+   "params": [
+    "name ProbeFunc"
+   ],
+   "uses": 2
+  },
+  {
+   "index": 333,
+   "encoding": "71 4D",
+   "function": "Object.Disable",
+   "friendly": "Disable",
+   "operator": false,
+   "preoperator": false,
+   "precedence": 0,
+   "returns": "void",
+   "params": [
+    "name ProbeFunc"
+   ],
+   "uses": 1
+  },
+  {
+   "index": 500,
+   "encoding": "71 F4",
+   "function": "Controller.MoveTo",
+   "friendly": "MoveTo",
+   "operator": false,
+   "preoperator": false,
+   "precedence": 0,
+   "returns": "void",
+   "params": [
+    "Vector NewDestination",
+    "optional Actor ViewFocus",
+    "optional float DestinationOffset",
+    "optional bool bShouldWalk"
+   ],
+   "uses": 0
+  },
+  {
+   "index": 502,
+   "encoding": "71 F6",
+   "function": "Controller.MoveToward",
+   "friendly": "MoveToward",
+   "operator": false,
+   "preoperator": false,
+   "precedence": 0,
+   "returns": "void",
+   "params": [
+    "Actor NewTarget",
+    "optional Actor ViewFocus",
+    "optional float DestinationOffset",
+    "optional bool bUseStrafing",
+    "optional bool bShouldWalk"
+   ],
+   "uses": 2
+  },
+  {
+   "index": 508,
+   "encoding": "71 FC",
+   "function": "Controller.FinishRotation",
+   "friendly": "FinishRotation",
+   "operator": false,
+   "preoperator": false,
+   "precedence": 0,
+   "returns": "void",
+   "params": [],
+   "uses": 0
+  },
+  {
+   "index": 512,
+   "encoding": "72 00",
+   "function": "Actor.MakeNoise",
+   "friendly": "MakeNoise",
+   "operator": false,
+   "preoperator": false,
+   "precedence": 0,
+   "returns": "void",
+   "params": [
+    "float Loudness",
+    "optional name NoiseType"
+   ],
+   "uses": 1
+  },
+  {
+   "index": 514,
+   "encoding": "72 02",
+   "function": "Controller.LineOfSightTo",
+   "friendly": "LineOfSightTo",
+   "operator": false,
+   "preoperator": false,
+   "precedence": 0,
+   "returns": "bool",
+   "params": [
+    "Actor Other",
+    "optional Vector chkLocation",
+    "optional bool bTryAlternateTargetLoc"
+   ],
+   "uses": 3
+  },
+  {
+   "index": 517,
+   "encoding": "72 05",
+   "function": "Controller.FindPathToward",
+   "friendly": "FindPathToward",
+   "operator": false,
+   "preoperator": false,
+   "precedence": 0,
+   "returns": "Actor",
+   "params": [
+    "Actor anActor",
+    "optional bool bWeightDetours",
+    "optional int MaxPathLength",
+    "optional bool bReturnPartial"
+   ],
+   "uses": 1
+  },
+  {
+   "index": 518,
+   "encoding": "72 06",
+   "function": "Controller.FindPathTo",
+   "friendly": "FindPathTo",
+   "operator": false,
+   "preoperator": false,
+   "precedence": 0,
+   "returns": "Actor",
+   "params": [
+    "Vector aPoint",
+    "optional int MaxPathLength",
+    "optional bool bReturnPartial"
+   ],
+   "uses": 1
+  },
+  {
+   "index": 520,
+   "encoding": "72 08",
+   "function": "Controller.ActorReachable",
+   "friendly": "ActorReachable",
+   "operator": false,
+   "preoperator": false,
+   "precedence": 0,
+   "returns": "bool",
+   "params": [
+    "Actor anActor"
+   ],
+   "uses": 2
+  },
+  {
+   "index": 521,
+   "encoding": "72 09",
+   "function": "Controller.PointReachable",
+   "friendly": "PointReachable",
+   "operator": false,
+   "preoperator": false,
+   "precedence": 0,
+   "returns": "bool",
+   "params": [
+    "Vector aPoint"
+   ],
+   "uses": 1
+  },
+  {
+   "index": 524,
+   "encoding": "72 0C",
+   "function": "PlayerController.FindStairRotation",
+   "friendly": "FindStairRotation",
+   "operator": false,
+   "preoperator": false,
+   "precedence": 0,
+   "returns": "int",
+   "params": [
+    "float DeltaTime"
+   ],
+   "uses": 0
+  },
+  {
+   "index": 525,
+   "encoding": "72 0D",
+   "function": "Controller.FindRandomDest",
+   "friendly": "FindRandomDest",
+   "operator": false,
+   "preoperator": false,
+   "precedence": 0,
+   "returns": "NavigationPoint",
+   "params": [],
+   "uses": 0
+  },
+  {
+   "index": 526,
+   "encoding": "72 0E",
+   "function": "Controller.PickWallAdjust",
+   "friendly": "PickWallAdjust",
+   "operator": false,
+   "preoperator": false,
+   "precedence": 0,
+   "returns": "bool",
+   "params": [
+    "Vector HitNormal"
+   ],
+   "uses": 0
+  },
+  {
+   "index": 527,
+   "encoding": "72 0F",
+   "function": "Controller.WaitForLanding",
+   "friendly": "WaitForLanding",
+   "operator": false,
+   "preoperator": false,
+   "precedence": 0,
+   "returns": "void",
+   "params": [
+    "optional float waitDuration"
+   ],
+   "uses": 0
+  },
+  {
+   "index": 532,
+   "encoding": "72 14",
+   "function": "Actor.PlayerCanSeeMe",
+   "friendly": "PlayerCanSeeMe",
+   "operator": false,
+   "preoperator": false,
+   "precedence": 0,
+   "returns": "bool",
+   "params": [
+    "optional bool bForceLOSCheck"
+   ],
+   "uses": 0
+  },
+  {
+   "index": 533,
+   "encoding": "72 15",
+   "function": "Controller.CanSee",
+   "friendly": "CanSee",
+   "operator": false,
+   "preoperator": false,
+   "precedence": 0,
+   "returns": "bool",
+   "params": [
+    "Pawn Other"
+   ],
+   "uses": 0
+  },
+  {
+   "index": 536,
+   "encoding": "72 18",
+   "function": "Object.SaveConfig",
+   "friendly": "SaveConfig",
+   "operator": false,
+   "preoperator": false,
+   "precedence": 0,
+   "returns": "void",
+   "params": [],
+   "uses": 5
+  },
+  {
+   "index": 537,
+   "encoding": "72 19",
+   "function": "Controller.CanSeeByPoints",
+   "friendly": "CanSeeByPoints",
+   "operator": false,
+   "preoperator": false,
+   "precedence": 0,
+   "returns": "bool",
+   "params": [
+    "Vector ViewLocation",
+    "Vector TestLocation",
+    "Rotator ViewRotation"
+   ],
+   "uses": 0
+  },
+  {
+   "index": 546,
+   "encoding": "72 22",
+   "function": "PlayerController.UpdateURL",
+   "friendly": "UpdateURL",
+   "operator": false,
+   "preoperator": false,
+   "precedence": 0,
+   "returns": "void",
+   "params": [
+    "string NewOption",
+    "string NewValue",
+    "bool bSave1Default"
+   ],
+   "uses": 0
+  },
+  {
+   "index": 547,
+   "encoding": "72 23",
+   "function": "Actor.GetURLMap",
+   "friendly": "GetURLMap",
+   "operator": false,
+   "preoperator": false,
+   "precedence": 0,
+   "returns": "string",
+   "params": [],
+   "uses": 1
+  },
+  {
+   "index": 548,
+   "encoding": "72 24",
+   "function": "Actor.FastTrace",
+   "friendly": "FastTrace",
+   "operator": false,
+   "preoperator": false,
+   "precedence": 0,
+   "returns": "bool",
+   "params": [
+    "Vector TraceEnd",
+    "optional Vector TraceStart",
+    "optional Vector BoxExtent",
+    "optional bool bTraceBullet"
+   ],
+   "uses": 15
+  },
+  {
+   "index": 1500,
+   "encoding": "75 DC",
+   "function": "Object.ProjectOnTo",
+   "friendly": "ProjectOnTo",
+   "operator": false,
+   "preoperator": false,
+   "precedence": 0,
+   "returns": "Vector",
+   "params": [
+    "Vector X",
+    "Vector Y"
+   ],
+   "uses": 1
+  },
+  {
+   "index": 1501,
+   "encoding": "75 DD",
+   "function": "Object.IsZero",
+   "friendly": "IsZero",
+   "operator": false,
+   "preoperator": false,
+   "precedence": 0,
+   "returns": "bool",
+   "params": [
+    "Vector A"
+   ],
+   "uses": 23
+  },
+  {
+   "index": 3969,
+   "encoding": "7F 81",
+   "function": "Actor.MoveSmooth",
+   "friendly": "MoveSmooth",
+   "operator": false,
+   "preoperator": false,
+   "precedence": 0,
+   "returns": "bool",
+   "params": [
+    "Vector delta"
+   ],
+   "uses": 5
+  },
+  {
+   "index": 3970,
+   "encoding": "7F 82",
+   "function": "Actor.SetPhysics",
+   "friendly": "SetPhysics",
+   "operator": false,
+   "preoperator": false,
+   "precedence": 0,
+   "returns": "void",
+   "params": [
+    "EPhysics newPhysics"
+   ],
+   "uses": 44
+  },
+  {
+   "index": 3971,
+   "encoding": "7F 83",
+   "function": "Actor.AutonomousPhysics",
+   "friendly": "AutonomousPhysics",
+   "operator": false,
+   "preoperator": false,
+   "precedence": 0,
+   "returns": "void",
+   "params": [
+    "float DeltaSeconds"
+   ],
+   "uses": 2
+  }
+ ]
+}

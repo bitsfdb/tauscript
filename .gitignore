@@ -1,0 +1,8 @@
+__pycache__/
+*.py[cod]
+
+# Game files and generated output
+*.upk
+*.tas
+out/
+patched/
