@@ -205,3 +205,15 @@ Most game updates leave the script packages unchanged or change only a few funct
 ## Disclaimer
 
 tauscript is an independent project. It is not affiliated with, endorsed by or supported by Psyonix or Epic Games. Rocket League and its game files are the property of their respective owners. This repository contains no game files, and tauscript reads them only from your own installation. Modifying game files may break the game or violate its terms of service. Back up any files you change.
+
+## Scaleform movies
+
+Rocket League's menus are Scaleform (GFx) Flash movies stored inside packages such as `GFx_GarageMenu_SF.upk`. `gfx.py` takes them out and puts edited ones back:
+
+```
+python gfx.py list GFx_GarageMenu_SF.upk
+python gfx.py extract GFx_GarageMenu_SF.upk movies/
+python gfx.py replace GFx_GarageMenu_SF.upk movies/GarageMenu.gfx patched/GFx_GarageMenu_SF.upk
+```
+
+`replace` writes a new file and leaves the original alone. Pass `--name` if a package holds more than one movie. To change a movie's ActionScript, open the extracted `.gfx` in a Flash tool such as [JPEXS Free Flash Decompiler](https://github.com/jindrapetrik/jpexs-decompiler).
