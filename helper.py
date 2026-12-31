@@ -10,8 +10,7 @@ Each plugin is a folder DIR/<id> holding plugin.json:
    "movies": [{"package": "GFx_GarageMenu_SF.upk", "movie": "GarageMenu", "file": "gfx/menu.gfx"}],
    "dependencies": {"other-plugin": ">=1.0.0"}}
 
-Only "id" and "version" are required. Dependencies may also name a library that
-is built in (see libs.py); those stay off until something needs them. The game folder is never written: changed
+Only "id" and "version" are required. The game folder is never written: changed
 packages go to --out and the result is printed as one line of JSON.
 """
 import argparse
@@ -21,16 +20,13 @@ import re
 import shutil
 import struct
 import sys
-import tempfile
 
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 from model import World  # noqa: E402
 from patcher import OperatorTable, compile_source, split_units  # noqa: E402
 from upk import Package, save_package  # noqa: E402
 import gfx  # noqa: E402
-import libs  # noqa: E402
 
-LIBRARIES = os.path.join(getattr(sys, '_MEIPASS', os.path.dirname(os.path.abspath(__file__))), 'libraries')
 ID = re.compile(r'[a-z0-9][a-z0-9_-]{0,63}$')
 PACKAGE = re.compile(r'[A-Za-z0-9_]+\.upk$')
 
@@ -111,32 +107,12 @@ def order(plugins, enabled):
     return result
 
 
-def add_exports(game, plugins, scratch):
-    """Add the new functions of the libraries in use. Returns {package: patched copy}."""
-    wanted = [(p['id'], e) for p in plugins for e in p.get('exports', [])]
-    if not wanted:
-        return {}
-    exports = []
-    for name, entry in wanted:
-        try:
-            cls, function = str(entry['function']).split('.')
-            exports.append((cls, function, str(entry['like'])))
-        except (KeyError, TypeError, ValueError):
-            raise PluginError(name, '"exports" entries need "function": "Class.Name" and "like"')
-    target = os.path.join(scratch, 'TAGame.upk')
-    try:
-        libs.add_functions(os.path.join(game, 'TAGame.upk'), target, exports)
-    except Exception as error:
-        raise PluginError(wanted[0][0], str(error) or type(error).__name__)
-    return {'TAGame': target}
-
-
-def compile_code(game, plugins, out, scratch):
+def compile_code(game, plugins, out):
     """Compile every main.tas. Returns the names of the packages written."""
     with_code = [p for p in plugins if p.get('main')]
     if not with_code:
         return []
-    world = World(game, replaced=add_exports(game, plugins, scratch))
+    world = World(game)
     table = OperatorTable(world)
     merged, owner = {}, {}
     for plugin in with_code:
@@ -204,32 +180,23 @@ def build(game, folder, out, enabled=None):
     if out == game or out.startswith(game + os.sep):
         raise PluginError(None, '--out must be outside the game folder')
     names = [n for n in sorted(os.listdir(folder)) if os.path.isfile(os.path.join(folder, n, 'plugin.json'))]
-    builtin = {n: os.path.join(LIBRARIES, n) for n in (os.listdir(LIBRARIES) if os.path.isdir(LIBRARIES) else [])}
     plugins = {}
     for name in names:
-        if name not in builtin and (enabled is None or name in enabled):
+        if enabled is None or name in enabled:
             plugins[name] = read_plugin(os.path.join(folder, name))
-    wanted = [n for n in plugins] if enabled is None else list(enabled)
+    wanted = list(plugins) if enabled is None else list(enabled)
     # Dependencies are loaded even when not ticked themselves.
     queue = list(plugins.values())
     while queue:
         for other in queue.pop().get('dependencies', {}):
-            if other not in plugins and (other in builtin or other in names):
-                plugins[other] = read_plugin(builtin.get(other) or os.path.join(folder, other))
+            if other not in plugins and other in names:
+                plugins[other] = read_plugin(os.path.join(folder, other))
                 queue.append(plugins[other])
-    for name in wanted:
-        if name in builtin and name not in plugins:
-            plugins[name] = read_plugin(builtin[name])
-    # Only built-in libraries may add functions to the game.
-    for name, info in plugins.items():
-        if name not in builtin:
-            info.pop('exports', None)
     chosen = order(plugins, wanted)
     shutil.rmtree(out, ignore_errors=True)
     os.makedirs(out)
     try:
-        with tempfile.TemporaryDirectory() as scratch:
-            written = compile_code(game, chosen, out, scratch)
+        written = compile_code(game, chosen, out)
         replace_movies(game, chosen, out, written)
         scripts = [{'id': p['id'], 'file': inside(p['id'], p['folder'], p['ui'])} for p in chosen if p.get('ui')]
     except PluginError:
@@ -249,7 +216,7 @@ def main():
     sub.add_parser('version')
     args = parser.parse_args()
     if args.command == 'version':
-        print('velocityrlHelper 1.1.0')
+        print('velocityrlHelper 1.0.0')
         return
     try:
         enabled = None if args.enable is None else [n for n in args.enable.split(',') if n]

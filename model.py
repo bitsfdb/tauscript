@@ -114,13 +114,13 @@ def parse_prop(pkg, data, cls):
 class World:
     """All script packages of an installation, with cross-package object resolution."""
 
-    def __init__(self, cooked_dir, names=SCRIPT_PACKAGES, verbose=False, replaced=None):
+    def __init__(self, cooked_dir, names=SCRIPT_PACKAGES, verbose=False):
         self.dir = cooked_dir
         self.pkgs = {}
         self.by_path = {}
         self.objs = {}
         for n in names:
-            f = (replaced or {}).get(n) or os.path.join(cooked_dir, n + '.upk')
+            f = os.path.join(cooked_dir, n + '.upk')
             if not os.path.exists(f):
                 continue
             if verbose:
