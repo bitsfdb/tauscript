@@ -1,0 +1,8 @@
+{
+  "id": "rlim-log",
+  "name": "Log",
+  "version": "1.0.0",
+  "description": "Class'TAGame.HUDBase_TA'.VrlLibLog(Text) writes a line to the game's Launch.log.",
+  "main": "main.tas",
+  "exports": [{"function": "HUDBase_TA.VrlLibLog", "like": "LoadoutRandomizer_TA.RandomizerLog"}]
+}

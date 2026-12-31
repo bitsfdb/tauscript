@@ -1,0 +1,8 @@
+{
+  "id": "rlim-app",
+  "name": "App log",
+  "version": "1.0.0",
+  "description": "Class'TAGame.HUDBase_TA'.VrlLibAppLog(Text) writes a line to the VelocityRL app's log.",
+  "main": "main.tas",
+  "exports": [{"function": "HUDBase_TA.VrlLibAppLog", "like": "LoadoutRandomizer_TA.RandomizerLog"}]
+}

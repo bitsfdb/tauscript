@@ -313,35 +313,53 @@ def save_package(pkg, out_path, replacements):
             imp_blob += struct.pack('<ii', *pkg.name_ref(nm))
         imp_blob += struct.pack('<i', im.outer)
         imp_blob += struct.pack('<ii', *pkg.name_ref(im.name))
-    dn, di = len(name_blob), len(imp_blob)
+    new_exports = getattr(pkg, 'new_exports', [])
+    ex_blob = bytearray()
+    for ne in new_exports:
+        ex_blob += struct.pack('<iii', ne['class_index'], ne['super_index'], ne['outer'])
+        ex_blob += struct.pack('<ii', *pkg.name_ref(ne['name']))
+        ex_blob += struct.pack('<i', ne['archetype'])
+        ex_blob += struct.pack('<Q', ne['flags'])
+        ex_blob += struct.pack('<iq', 0, 0)
+        ex_blob += struct.pack('<I', ne['export_flags'])
+        ex_blob += struct.pack('<i', 0) + b'\0' * 16
+        ex_blob += struct.pack('<I', ne['package_flags'])
+    dn, di, dx = len(name_blob), len(imp_blob), len(ex_blob)
     delta = dn + di
-    if delta:
+    total = delta + dx
+    if total:
         hdr = (hdr[:pkg.import_offset] + name_blob + hdr[pkg.import_offset:pkg.export_offset] + imp_blob
-               + hdr[pkg.export_offset:])
+               + hdr[pkg.export_offset:pkg.depends_offset] + ex_blob + hdr[pkg.depends_offset:])
         c = pkg._p_counts
         fields = list(struct.unpack_from('<11i', hdr, c))
         fields[0] += len(pkg.new_names)
+        fields[2] += len(new_exports)
         fields[3] += delta
         fields[4] += len(pkg.new_imports)
         fields[5] += dn
         for k in (6, 7):
-            fields[k] += delta
+            fields[k] += total
         if fields[10]:
-            fields[10] += delta
+            fields[10] += total
         struct.pack_into('<11i', hdr, c, *fields)
         g = pkg._p_gens + 12 * (len(pkg.generations) - 1)
         ec, nc, noc = struct.unpack_from('<3i', hdr, g)
-        struct.pack_into('<3i', hdr, g, ec, nc + len(pkg.new_names), noc)
+        struct.pack_into('<3i', hdr, g, ec + len(new_exports), nc + len(pkg.new_names), noc + getattr(pkg, 'net_object_delta', 0))
+    if not total and getattr(pkg, 'net_object_delta', 0):
+        g = pkg._p_gens + 12 * (len(pkg.generations) - 1)
+        ec, nc, noc = struct.unpack_from('<3i', hdr, g)
+        struct.pack_into('<3i', hdr, g, ec, nc, noc + pkg.net_object_delta)
     exp_shift = dn + di
-    new_first = first_uo + delta
+    new_first = first_uo + total
     data = hdr + body
     chunks = [list(c) for c in pkg.chunks]
     for ch in chunks:
-        ch[0] += delta
+        ch[0] += total
     end = max(ch[0] + ch[1] for ch in chunks)
-    table = {e.index: (e.table_pos + exp_shift, e.serial_size, e.serial_offset + delta) for e in pkg.exports}
-    for e in pkg.exports:
-        pos, size, off = table[e.index]
+    table = {e.index: (e.table_pos + exp_shift, e.serial_size, e.serial_offset + total) for e in pkg.exports}
+    for k in range(len(new_exports)):
+        table[len(pkg.exports) + 1 + k] = (pkg.depends_offset + exp_shift + 72 * k, 0, 0)
+    for idx, (pos, size, off) in table.items():
         struct.pack_into('<iq', data, pos + 32, size, off)
     dirty = set()
     for idx, blob in replacements.items():
