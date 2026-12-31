@@ -20,12 +20,14 @@ import re
 import shutil
 import struct
 import sys
+import tempfile
 
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 from model import World  # noqa: E402
 from patcher import OperatorTable, compile_source, split_units  # noqa: E402
 from upk import Package, save_package  # noqa: E402
 import gfx  # noqa: E402
+import newfn  # noqa: E402
 
 ID = re.compile(r'[a-z0-9][a-z0-9_-]{0,63}$')
 PACKAGE = re.compile(r'[A-Za-z0-9_]+\.upk$')
@@ -112,20 +114,33 @@ def compile_code(game, plugins, out):
     with_code = [p for p in plugins if p.get('main')]
     if not with_code:
         return []
-    world = World(game)
+    sources = {}
+    for plugin in with_code:
+        name = plugin['id']
+        with open(inside(name, plugin['folder'], plugin['main']), encoding='utf-8-sig') as fh:
+            sources[name] = fh.read()
+    with tempfile.TemporaryDirectory() as scratch:
+        try:
+            replaced, added = newfn.prepare(game, list(sources.values()), scratch)
+        except Exception as error:
+            owner = next((n for n, s in sources.items() if newfn.new_units(s)), None)
+            raise PluginError(owner, str(error) or type(error).__name__)
+        return compile_into(World(game, replaced=replaced), with_code, sources, added, out)
+
+
+def compile_into(world, with_code, sources, added, out):
     table = OperatorTable(world)
     merged, owner = {}, {}
     for plugin in with_code:
         name = plugin['id']
         try:
-            with open(inside(name, plugin['folder'], plugin['main']), encoding='utf-8-sig') as fh:
-                source = fh.read()
+            source = sources[name]
             for unit in split_units(source):
                 key = unit[1].lower()
                 if key in owner:
                     raise PluginError(name, f'{unit[1]} is already changed by {owner[key]}')
                 owner[key] = name
-            for package, changed in compile_source(world, source, table).items():
+            for package, changed in compile_source(world, source, table, added).items():
                 merged.setdefault(package, {}).update(changed)
         except PluginError:
             raise
@@ -214,9 +229,19 @@ def main():
     p.add_argument('--out', required=True)
     p.add_argument('--enable', help='comma separated ids; default: all')
     sub.add_parser('version')
+    sub.add_parser('room').add_argument('--game', required=True)
     args = parser.parse_args()
     if args.command == 'version':
-        print('velocityrlHelper 1.0.0')
+        print('velocityrlHelper 1.1.0')
+        return
+    if args.command == 'room':
+        found = {}
+        for name in ('TAGame', 'ProjectX', 'Engine'):
+            path = os.path.join(args.game, name + '.upk')
+            if os.path.isfile(path):
+                count, free = newfn.room(Package(path))
+                found[name] = {'free': len(free), 'count': count}
+        print(json.dumps({'ok': True, 'room': found}))
         return
     try:
         enabled = None if args.enable is None else [n for n in args.enable.split(',') if n]

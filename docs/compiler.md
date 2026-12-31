@@ -81,6 +81,37 @@ The result is the new bytecode and its memory size.
 
 [`upk.save_package`](../upk.py) then writes the package with the new export data, names and imports. [package-format.md](package-format.md#how-tauscript-writes-a-package) describes this step.
 
+## Adding new functions
+
+```
+new function Class.Name like Class.StockFunction {
+    ...
+}
+```
+
+The compiler adds the function to the class, then compiles the body like any other. `like` copies a stock function's parameters, names included, and whether it is static. Without `like` the function takes no parameters and is called on an instance. New functions can't declare local variables of their own. See `newfn.py`.
+
+Call a static one as `Class'TAGame.PlayerController_TA'.Name(...)`.
+
+### Network numbers
+
+Every object in a package has a network number (NetIndex), and each new function, plus each of its parameters, needs an unused one. The compiler picks them. It never raises the package's count, because match servers run the stock files and a different count breaks the connection. So there is a limit, which you can read from your own game files:
+
+```
+python tas.py --game "C:\\...\\TAGame\\CookedPCConsole" room
+velocityrlHelper room --game "C:\\...\\TAGame\\CookedPCConsole"
+```
+
+On build 261215.33795.537503:
+
+| Package | Free | Count |
+|---|---|---|
+| TAGame | 2972 | 86321 |
+| ProjectX | 766 | 19868 |
+| Engine | 2472 | 33371 |
+
+The free figure errs low. Compiling stops with an error if a package runs out.
+
 ## What the compiler can't do
 
 - **Add new properties, local variables or parameters.** These are separate exports with their own layouts, so code can only use variables the function or class already declares. Struct literals, `new` initializer blocks and inline declarations reuse temporaries that the original code already declares.

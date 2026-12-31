@@ -3,7 +3,7 @@ import struct
 from upk import save_package
 from compiler import compile_body, OperatorTable
 
-_BLOCK = re.compile(r'^(function|state)\s+([A-Za-z0-9_.]+)\s*\{', re.M)
+_BLOCK = re.compile(r'^(?:new\s+)?(function|state)\s+([A-Za-z0-9_.]+)(?:\s+like\s+[A-Za-z0-9_.]+)?\s*\{', re.M)
 
 
 def split_units(src):
@@ -51,7 +51,7 @@ def build_export(world, func, script, mem):
     return bytes(head) + script + tail
 
 
-def compile_source(world, src, optable=None):
+def compile_source(world, src, optable=None, added=()):
     """Compile every function/state unit in src. Returns {pkgname: {export_index: bytes}}.
 
     Units whose compiled export data is identical to the original are left out.
@@ -73,7 +73,7 @@ def compile_source(world, src, optable=None):
         script, mem = compile_body(world, func, body, optable)
         blob = build_export(world, func, script, mem)
         repl = out.setdefault(func.pkg.short, {})
-        if blob != func.pkg.export_data(func.pkg.exports[func.index - 1]):
+        if path.lower() in added or blob != func.pkg.export_data(func.pkg.exports[func.index - 1]):
             repl[func.index] = blob
     return out
 

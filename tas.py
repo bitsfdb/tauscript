@@ -133,11 +133,21 @@ def dump_node(pk, n, depth):
 
 
 def cmd_compile(args):
-    from patcher import compile_source, write_patched
-    w = load_world(args)
-    with open(args.file, encoding='utf-8') as fh:
+    from patcher import compile_source
+    import tempfile
+    import newfn
+    from model import World
+    with open(args.file, encoding='utf-8-sig') as fh:
         src = fh.read()
-    compiled = compile_source(w, src)
+    with tempfile.TemporaryDirectory() as scratch:
+        replaced, added = newfn.prepare(args.game, [src], scratch)
+        w = World(args.game, replaced=replaced) if replaced else load_world(args)
+        compiled = compile_source(w, src, added=added)
+        write(w, compiled, args, added)
+
+
+def write(w, compiled, args, added):
+    from patcher import write_patched
     game = os.path.realpath(args.game)
     out = os.path.realpath(args.output)
     if out == game:
@@ -146,6 +156,19 @@ def cmd_compile(args):
     for pkname, repl in compiled.items():
         path = write_patched(w, {pkname: repl}, out)[0]
         print(f'wrote {path} ({len(repl)} function(s) changed)')
+    if added:
+        print(f'{len(added)} of them new')
+
+
+def cmd_room(args):
+    import newfn
+    from upk import Package
+    for name in ('TAGame', 'ProjectX', 'Engine'):
+        path = os.path.join(args.game, name + '.upk')
+        if os.path.isfile(path):
+            count, free = newfn.room(Package(path))
+            print(f'{name}: {len(free)} of {count} network numbers free '
+                  f'(one per new function, plus one per parameter)')
 
 
 def cmd_opcodes(args):
@@ -219,6 +242,8 @@ def main():
     p.add_argument('file')
     p.add_argument('-o', '--output', required=True)
     p.set_defaults(fn=cmd_compile)
+    p = sp.add_parser('room', help='how many new functions fit in each package')
+    p.set_defaults(fn=cmd_room)
     p = sp.add_parser('opcodes')
     p.add_argument('-o', '--output', default='.')
     p.set_defaults(fn=cmd_opcodes)
