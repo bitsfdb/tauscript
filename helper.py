@@ -232,7 +232,7 @@ def main():
     sub.add_parser('room').add_argument('--game', required=True)
     args = parser.parse_args()
     if args.command == 'version':
-        print('velocityrlHelper 1.1.0')
+        print('velocityrlHelper 1.2.0')
         return
     if args.command == 'room':
         found = {}

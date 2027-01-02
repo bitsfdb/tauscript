@@ -55,7 +55,7 @@ def add_functions(source, out, exports):
         raise ValueError(f'{needed} network numbers needed, only {len(spare)} left in this package')
     free = iter(spare)
 
-    added, changed, classes = [], {}, {}
+    added, changed, classes, maps = [], {}, {}, {}
 
     def add(template, outer, name, data):
         index = len(pk.exports) + len(added) + 1
@@ -107,12 +107,15 @@ def add_functions(source, out, exports):
         changed[index] = bytes(function)
 
         # The class: newest function first in its list, and an entry in its name map.
-        own = [e for e in pk.exports if e.outer == cls.index and pk.obj_class(e.index) == 'Function']
-        entries = [class_data.find(struct.pack('<iii', pk.find_name(e.name), 0, e.index)) for e in own]
-        entries = [at for at in entries if at >= 0]
-        if not entries:
-            raise ValueError(f'{cls_name}: has no functions to add beside')
-        first = min(entries)
+        # Found once: a function added before this one already sits at the front.
+        if cls.index not in maps:
+            own = [e for e in pk.exports if e.outer == cls.index and pk.obj_class(e.index) == 'Function']
+            entries = [class_data.find(struct.pack('<iii', pk.find_name(e.name), 0, e.index)) for e in own]
+            entries = [at for at in entries if at >= 0]
+            if not entries:
+                raise ValueError(f'{cls_name}: has no functions to add beside')
+            maps[cls.index] = min(entries)
+        first = maps[cls.index]
         total = struct.unpack_from('<i', class_data, first - 4)[0]
         class_data[first:first] = struct.pack('<iii', ref, number, index)
         struct.pack_into('<i', class_data, first - 4, total + 1)
